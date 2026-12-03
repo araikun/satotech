@@ -221,12 +221,14 @@
       const b = document.createElement("canvas"); b.width = this.c.width; b.height = this.c.height;
       const g = b.getContext("2d"); g.scale(this.dpr, this.dpr);
       const { cx, cy, R } = this, A = this.accent;
-      const halo = g.createRadialGradient(cx, cy, R * .92, cx, cy, R * 1.22);
-      halo.addColorStop(0, `rgba(${A},.0)`); halo.addColorStop(.25, `rgba(${this.accent2},.45)`); halo.addColorStop(1, `rgba(${this.accent2},0)`);
-      if (this.o.halo) { g.fillStyle = halo; g.beginPath(); g.arc(cx, cy, R * 1.22, 0, 7); g.fill(); }
+      // Halo largo e anel espesso, como no vídeo (borda luminosa ~8% do raio + brilho externo ~25%)
+      const halo = g.createRadialGradient(cx, cy, R * .97, cx, cy, R * 1.25);
+      halo.addColorStop(0, `rgba(${this.accent2},.45)`); halo.addColorStop(.35, `rgba(${A},.22)`); halo.addColorStop(1, `rgba(${A},0)`);
+      if (this.o.halo) { g.fillStyle = halo; g.beginPath(); g.arc(cx, cy, R * 1.25, 0, 7); g.fill(); }
       const s = g.createRadialGradient(cx, cy - R * .25, R * .1, cx, cy, R);
-      s.addColorStop(0, "#0f1d17"); s.addColorStop(.7, "#0b1410"); s.addColorStop(this.o.halo ? .88 : .94, "#06281a");
-      s.addColorStop(this.o.halo ? .96 : .99, `rgba(${A},${this.o.halo ? .95 : .22})`); s.addColorStop(1, this.o.halo ? `rgba(${this.accent2},1)` : `rgba(${A},.3)`);
+      s.addColorStop(0, "#0f1d17"); s.addColorStop(this.o.halo ? .55 : .7, "#0b1410"); s.addColorStop(this.o.halo ? .8 : .94, this.o.halo ? "#0a2a1b" : "#06281a");
+      if (this.o.halo) s.addColorStop(.9, `rgba(${A},.42)`);
+      s.addColorStop(this.o.halo ? .96 : .99, `rgba(${A},${this.o.halo ? .95 : .22})`); s.addColorStop(1, this.o.halo ? `rgba(${this.accent2},.72)` : `rgba(${A},.3)`);
       g.fillStyle = s; g.beginPath(); g.arc(cx, cy, R, 0, 7); g.fill();
       this.base = b;
     }
@@ -270,6 +272,12 @@
         ctx.globalAlpha = z2; ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(px, py, size * 1.15, 0, 6.283); ctx.fill();
       });
       ctx.globalAlpha = 1;
+      if (this.o.halo) { // luz vem de cima: metade inferior do globo se apaga no fundo, como no vídeo
+        const f = ctx.createLinearGradient(0, cy - R * .05, 0, cy + R * .9);
+        f.addColorStop(0, "rgba(0,0,0,0)"); f.addColorStop(1, "rgba(0,0,0,.96)");
+        ctx.globalCompositeOperation = "destination-out"; ctx.fillStyle = f; ctx.fillRect(0, cy - R * .05, this.w, this.h);
+        ctx.globalCompositeOperation = "source-over";
+      }
     }
   }
   const globes = [];
@@ -277,8 +285,8 @@
     $$("canvas[data-globe]").forEach((c) => {
       const main = c.dataset.globe === "main";
       globes.push(new Globe(c, main
-        ? { radius: .4, tilt: .42, speed: .00032, dot: .0085, halo: true, stars: 90, alpha: 1 }
-        : { radius: .46, tilt: .5, speed: .00018, dot: .008, halo: false, stars: 0, alpha: .5 }));
+        ? { radius: .4, tilt: .42, speed: .00032, dot: .0125, halo: true, stars: 90, alpha: 1 }
+        : { radius: .46, tilt: .5, speed: .00018, dot: .011, halo: false, stars: 0, alpha: .5 }));
     });
   };
   if (window.LAND_DOTS) initGlobes(); else addEventListener("load", initGlobes);
@@ -290,7 +298,7 @@
     const r = stage.getBoundingClientRect(), vh = innerHeight;
     const p = Math.min(1, Math.max(0, (vh - r.top) / (vh + r.height * .3)));
     const e = 1 - Math.pow(1 - p, 3);
-    stage.style.setProperty("--rise", `${(1 - e) * 38}%`);
+    stage.style.setProperty("--rise", `${(1 - e) * 17}%`);
     stage.style.setProperty("--gs", (.78 + .22 * e).toFixed(3));
   }
 

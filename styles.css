@@ -771,3 +771,13 @@ html.js.ready:not(.risen) .footer { transition: transform 1.4s cubic-bezier(.2, 
   .b-globe { min-height: 396px; }
 }
 .b-globe .globe-canvas { opacity: .7; }
+
+/* =========================================================
+   Seção 5 — globo conferido com o vídeo (18–22 s)
+   Palco alto o bastante para o globo inteiro caber na tela;
+   pontos maiores e mais espaçados (malha de 2,8°), anel espesso,
+   metade inferior apagada (luz de cima)
+   ========================================================= */
+.globe-stage { height: clamp(560px, 74vw, 1060px); }
+.globe-legend { margin-top: 0; padding-bottom: 70px; }
+.globe-stage { margin-top: 0; }
