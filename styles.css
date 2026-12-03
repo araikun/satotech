@@ -828,3 +828,15 @@ html.js.ready:not(.risen) .footer { transition: transform 1.4s cubic-bezier(.2, 
 .cta__glow { left: -20%; right: -20%; height: 82%;
   background: radial-gradient(150% 100% at 50% 100%, #fff 0%, #f5f7f9 7%, var(--green-3) 14%, var(--green-2) 24%, var(--green) 36%, var(--green-dark) 52%, rgba(11,107,58,.4) 66%, rgba(11,107,58,.1) 78%, transparent 88%); }
 .cta__glow { height: 74%; background: radial-gradient(150% 100% at 50% 100%, #fff 0%, #f5f7f9 12%, var(--green-3) 20%, var(--green-2) 28%, var(--green) 38%, var(--green-dark) 52%, rgba(11,107,58,.35) 66%, rgba(11,107,58,.08) 78%, transparent 86%); }
+
+/* =========================================================
+   Seção 11 — outras soluções + rodapé conferidos com o vídeo (39–45 s)
+   Cards: ícone → título fixo (como na referência), links alinhados no rodapé;
+   logo do rodapé "digitado" ao entrar, como o da referência
+   ========================================================= */
+.ocard { min-height: 300px; padding: 34px 32px 30px; }
+.ocard__i { margin-bottom: 0 !important; }
+.ocard h3 { margin-top: 34px; font-size: 18px; }
+.ocard a { margin-top: auto; padding-top: 26px; font-size: 15px; }
+.js .footer__brand img[data-reveal] { opacity: 1; filter: none; transform: none; clip-path: inset(0 74% 0 0); transition: clip-path .4s steps(8, end) .35s; }
+.js .footer__brand img[data-reveal].in { clip-path: inset(0 0 0 0); }
