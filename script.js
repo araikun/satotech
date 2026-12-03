@@ -207,12 +207,14 @@
   });
 
   /* ---------- Demo Conecta+ ----------
-     Coreografia com células fixas: cada coluna tem uma célula de cima (o ticket
-     da vez) e, em Em andamento/Concluído, a célula do "cliente anterior". Um ticket
-     só entra depois que o anterior saiu (sem texto empilhado) e a altura nunca muda. */
+     Uma célula por coluna e exatamente UM item dentro dela, sempre: o ticket da vez
+     ou o estado de descanso (Novo: "Aguardando solicitação"; as outras: o cliente
+     anterior), que já vem no HTML. A troca é atômica: a célula inteira apaga, o
+     conteúdo é substituído (innerHTML, o antigo sai do DOM) e a célula acende.
+     Nada de crossfade, transform ou dois tickets no mesmo espaço em nenhum quadro. */
   const demoSec = $(".demo"), form = $("#demoForm"), opts = $$(".opt"), cap = $("#demoCap");
   const tops = $$(".board .cell--top"), icons = $$(".iconrow .ic");
-  const OUT = 320;
+  const OUT = 150; // duração do apagar da célula (só opacity no contêiner)
   let demoTimers = [], demoRan = false, demoVisible = false, cycleTimer = 0, idleTimer = 0;
   const esc = (x) => x.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const STATUS = ["Novo", "Em andamento", "Concluído"];
@@ -242,22 +244,27 @@
     setCap(k);
   };
   const waiting = () => `<div class="ticket skel"><b>${T("Aguardando solicitação")}</b><span class="dots"><i></i><i></i><i></i></span></div>`;
-  // estado vazio intencional: Novo mostra "aguardando" animado; as outras, um encaixe tracejado
-  const clearCell = (col, now) => {
-    const c = tops[col], t = c.querySelector(".ticket:not(.skel)");
-    const fill = () => { c.innerHTML = col === 0 ? waiting() : ""; c.classList.toggle("is-empty", col !== 0); };
-    if (!t || now) return fill();
-    t.classList.add("is-out");
-    demoTimers.push(setTimeout(fill, OUT));
-  };
-  const putTicket = (col, title, msg) => {
+  const ticketHTML = (col, title, msg, cls) => `<div class="ticket ${cls} s${col}"><b>${esc(title)}</b><span>${esc(msg)}</span><small>${T(STATUS[col])}</small></div>`;
+  const REST = [waiting, () => ticketHTML(1, T("Cliente anterior"), T("Retorno de orçamento"), "ghost"), () => ticketHTML(2, T("Cliente anterior"), T("Agendamento confirmado"), "ghost")];
+  const swapT = [0, 0, 0];
+  // troca atômica do conteúdo de uma coluna; a última chamada sempre vence
+  const swap = (col, html, now) => {
     const c = tops[col];
-    c.classList.remove("is-empty");
-    c.innerHTML = `<div class="ticket is-new s${col}"><b>${esc(title)}</b><span>${esc(msg)}</span><small>${T(STATUS[col])}</small></div>`;
+    clearTimeout(swapT[col]);
+    if (now || reduce) { c.innerHTML = html; c.classList.remove("is-swap"); return; }
+    c.classList.add("is-swap");
+    swapT[col] = setTimeout(() => {
+      c.innerHTML = html; // o item antigo sai do DOM antes de o novo existir
+      void c.offsetWidth;
+      c.classList.remove("is-swap");
+    }, OUT);
   };
+  const rest = (col, now) => swap(col, REST[col](), now);
+  const putTicket = (col, title, msg) => swap(col, ticketHTML(col, title, msg, "is-new"));
   const later = (t, fn) => demoTimers.push(setTimeout(fn, reduce ? 0 : t));
   const stopAll = () => { clearTimeout(cycleTimer); demoTimers.forEach(clearTimeout); demoTimers = []; };
-  const resetBoard = () => { [0, 1, 2].forEach((c) => clearCell(c, true)); };
+  const isRest = (col) => !tops[col].querySelector(".ticket.is-new");
+  const resetBoard = () => { [0, 1, 2].forEach((c) => rest(c, true)); };
   const msgIn = $("#demoMsg"), MSG0 = msgIn.value;
   let msgEdited = false;
   msgIn.addEventListener("input", () => { msgEdited = true; });
@@ -268,14 +275,12 @@
     stopAll();
     demoSec.classList.add("is-running");
     const msg = msgNow(), TT = T("Nova solicitação · site");
-    resetBoard();
+    [0, 1, 2].forEach((c) => { if (!isRest(c)) rest(c); });
     later(0, () => { setStep(0); setIcon("visit"); });
     later(800, () => { setStep(1); setIcon("form"); });
     later(1600, () => { setStep(2); setIcon("hub"); putTicket(0, TT, msg); });
-    later(3300, () => clearCell(0));
-    later(3300 + OUT + 40, () => { setIcon("team"); putTicket(1, TT, msg); });
-    later(5100, () => clearCell(1));
-    later(5100 + OUT + 40, () => { setStep(3); setIcon("bell"); putTicket(2, TT, msg); });
+    later(3300, () => { setIcon("team"); rest(0); putTicket(1, TT, msg); });
+    later(5100, () => { setStep(3); setIcon("bell"); rest(1); putTicket(2, TT, msg); });
   };
   const DEMO_LEN = 5500, HOLD = 3200;
   const cycle = (delay) => {
@@ -284,7 +289,7 @@
       runDemo();
       cycleTimer = setTimeout(() => {
         if (!demoVisible || reduce) return;
-        clearCell(2);
+        rest(2);
         cycleTimer = setTimeout(go, OUT + 120);
       }, DEMO_LEN + HOLD);
     }, delay);
@@ -306,9 +311,7 @@
     stopAll(); clearTimeout(idleTimer); demoRan = true;
     demoSec.classList.add("is-running");
     setIcon(k); setStep(step); // resposta primária, na hora, junto dos botões
-    const busy = tops.some((c) => c.querySelector(".ticket:not(.skel)"));
-    [0, 1, 2].forEach((c) => clearCell(c));
-    later(busy ? OUT + 40 : 0, () => putTicket(col, T(title), T(msg)));
+    [0, 1, 2].forEach((c) => { if (c === col) putTicket(c, T(title), T(msg)); else if (!isRest(c)) rest(c); });
     idleTimer = setTimeout(() => { if (demoVisible) cycle(400); }, 9000); // volta ao ciclo depois de 9 s sem toque
   };
   icons.forEach((b) => b.addEventListener("click", () => showScene(b.dataset.k)));

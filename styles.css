@@ -1360,3 +1360,16 @@ html:lang(ja) [data-split] .w { white-space: normal; }
   .footer__col a[data-wa] { white-space: nowrap; }
 }
 html:not(:lang(ja)) .marquee .tag { word-break: keep-all; }
+
+/* ===== Rodada 5 · Demo: uma célula, um item, troca atômica =====
+   Só o contêiner (.cell) faz fade de opacity; o ticket dentro não anima
+   (nada de transform/keyframes no ticket, que o WebKit pode compor fora de ordem). */
+.board__slot { display: block; }
+.cell { transition: opacity .15s ease; will-change: opacity; }
+.cell.is-swap { opacity: 0; }
+.cell .ticket, .cell .ticket.is-new, .cell .ticket.skel, .cell .ticket.is-out { animation: none !important; transform: none !important; }
+.cell .ticket.ghost { opacity: 1; background: #f7f8fa; box-shadow: inset 0 0 0 1px rgba(15,17,21,.06); }
+.cell .ticket.ghost b { color: #8a8d92; }
+.cell .ticket.ghost > span { color: #9a9ca0; }
+.cell .ticket.ghost small { background: #eceef1; color: #7d8086; }
+@media (prefers-reduced-motion: reduce) { .cell { transition: none; } }
