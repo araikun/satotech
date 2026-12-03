@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>SatoTech | Soluções digitais para negócios em todo o Japão</title>
   <meta name="description" content="Soluções digitais para negócios em todo o Japão. Sites profissionais, sistemas de gestão e automação sob medida, com atendimento online em todo o Japão.">
   <meta name="theme-color" content="#0F1115">
@@ -20,7 +20,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=5">
   <script>
     // ?frame=1: moldura com glow verde, como o enquadramento do vídeo de referência
     (function () {
@@ -28,6 +28,10 @@
       if (q.get('frame') === '1') d.dataset.frame = '1';
       d.classList.add('js');
       if (sessionStorage.getItem('st-loaded')) d.classList.add('no-loader');
+      try {
+        var L = q.get('lang') || localStorage.getItem('st-lang');
+        if (L && L !== 'pt' && /^(en|ja|es)$/.test(L)) { d.lang = L; d.classList.add('i18n-wait'); setTimeout(function () { d.classList.remove('i18n-wait'); }, 2500); }
+      } catch (e) {}
     })();
   </script>
 </head>
@@ -93,6 +97,15 @@
       <a href="#quem">Quem somos</a>
     </div>
     <a href="#" class="pill__cta" data-wa="Olá! Vim pelo site da SatoTech e quero conversar sobre meu projeto.">WhatsApp</a>
+    <div class="lsel" translate="no">
+      <button type="button" class="lsel__btn" aria-haspopup="true" aria-expanded="false" aria-label="Idioma: Português"><svg class="lsel__globe" aria-hidden="true"><use href="#i-globe"/></svg><span class="lsel__cur">PT</span><svg class="lsel__chev" aria-hidden="true"><use href="#i-chev"/></svg></button>
+      <div class="lsel__menu" role="menu">
+        <button type="button" role="menuitemradio" data-lang="pt" lang="pt-BR" aria-checked="true"><b>PT</b>Português</button>
+        <button type="button" role="menuitemradio" data-lang="en" lang="en" aria-checked="false"><b>EN</b>English</button>
+        <button type="button" role="menuitemradio" data-lang="ja" lang="ja" aria-checked="false"><b>JA</b>日本語</button>
+        <button type="button" role="menuitemradio" data-lang="es" lang="es" aria-checked="false"><b>ES</b>Español</button>
+      </div>
+    </div>
     <button class="pill__menu" aria-label="Abrir menu" aria-expanded="false" aria-controls="drawer"><span class="burger" aria-hidden="true"><i></i><i></i><i></i></span></button>
   </nav>
   <div class="drawer" id="drawer">
@@ -110,7 +123,7 @@
       <div class="topbar__right">
         <a href="https://www.instagram.com/satotech.jp/" target="_blank" rel="noopener">@satotech.jp</a>
         <a href="mailto:satotech.jp@gmail.com">E-mail</a>
-        <span class="topbar__lang"><svg><use href="#i-globe"/></svg> <a href="https://satotech.jp/" aria-current="true">PT</a> <a href="https://satotech.jp/ja/" lang="ja">日本語</a> <a href="https://satotech.jp/en/" lang="en">EN</a></span>
+        <span class="topbar__lang" translate="no"><svg><use href="#i-globe"/></svg> <button type="button" data-lang="pt" lang="pt-BR">PT</button> <button type="button" data-lang="en" lang="en">EN</button> <button type="button" data-lang="ja" lang="ja">日本語</button> <button type="button" data-lang="es" lang="es">ES</button></span>
       </div>
     </div>
 
@@ -124,8 +137,17 @@
         <a href="#quem">Quem somos <svg><use href="#i-chev"/></svg></a>
       </nav>
       <div class="header__cta">
+        <div class="lsel" translate="no">
+          <button type="button" class="lsel__btn" aria-haspopup="true" aria-expanded="false" aria-label="Idioma: Português"><svg class="lsel__globe" aria-hidden="true"><use href="#i-globe"/></svg><span class="lsel__cur">PT</span><svg class="lsel__chev" aria-hidden="true"><use href="#i-chev"/></svg></button>
+          <div class="lsel__menu" role="menu">
+            <button type="button" role="menuitemradio" data-lang="pt" lang="pt-BR" aria-checked="true"><b>PT</b>Português</button>
+            <button type="button" role="menuitemradio" data-lang="en" lang="en" aria-checked="false"><b>EN</b>English</button>
+            <button type="button" role="menuitemradio" data-lang="ja" lang="ja" aria-checked="false"><b>JA</b>日本語</button>
+            <button type="button" role="menuitemradio" data-lang="es" lang="es" aria-checked="false"><b>ES</b>Español</button>
+          </div>
+        </div>
         <a href="mailto:satotech.jp@gmail.com" class="btn btn--glass btn--sm">Fale conosco</a>
-        <a href="#" class="btn btn--accent btn--sm" data-wa="Olá! Vim pelo site da SatoTech e quero conversar sobre meu projeto."><span class="lg-only">Conversar no </span>WhatsApp</a>
+        <a href="#" class="btn btn--accent btn--sm" data-wa="Olá! Vim pelo site da SatoTech e quero conversar sobre meu projeto." data-i18n><span class="lg-only">Conversar no </span>WhatsApp</a>
       </div>
     </header>
   </div>
@@ -220,11 +242,11 @@
           </div>
 
           <div class="tabpanel" id="tab-how" role="tabpanel" aria-labelledby="t-how" hidden>
-            <ol class="steps">
-              <li class="step"><span class="step__n">01</span><h3>Entendemos o negócio</h3><p>Uma conversa sobre sua rotina, seus clientes e os pontos onde o trabalho trava hoje.</p></li>
-              <li class="step"><span class="step__n">02</span><h3>Planejamos a solução</h3><p>Proposta com escopo, prazo e valores definidos antes de começar.</p></li>
-              <li class="step"><span class="step__n">03</span><h3>Desenvolvemos e demonstramos</h3><p>Você vê a solução funcionando antes de ela entrar na sua rotina.</p></li>
-              <li class="step"><span class="step__n">04</span><h3>Implantamos e acompanhamos</h3><p>Colocamos no ar, explicamos o uso para quem vai operar e seguimos acompanhando.</p></li>
+            <ol class="steps flow" data-flow="steps">
+              <li class="step flow__item is-lit" tabindex="0" role="button" aria-pressed="true"><span class="step__n">01</span><h3>Entendemos o negócio</h3><p>Uma conversa sobre sua rotina, seus clientes e os pontos onde o trabalho trava hoje.</p></li>
+              <li class="step flow__item" tabindex="0" role="button" aria-pressed="false"><span class="step__n">02</span><h3>Planejamos a solução</h3><p>Proposta com escopo, prazo e valores definidos antes de começar.</p></li>
+              <li class="step flow__item" tabindex="0" role="button" aria-pressed="false"><span class="step__n">03</span><h3>Desenvolvemos e demonstramos</h3><p>Você vê a solução funcionando antes de ela entrar na sua rotina.</p></li>
+              <li class="step flow__item" tabindex="0" role="button" aria-pressed="false"><span class="step__n">04</span><h3>Implantamos e acompanhamos</h3><p>Colocamos no ar, explicamos o uso para quem vai operar e seguimos acompanhando.</p></li>
             </ol>
           </div>
         </div>
@@ -287,11 +309,12 @@
               <h3>Presença digital fraca?</h3>
               <p>Um site que mostra o que sua empresa faz, para quem faz e <b>como entrar em contato</b>.</p>
             </div>
-            <div class="hub" aria-hidden="true">
-              <span class="hub__pill hub__pill--main"><b>S</b>Seu site profissional</span>
-              <span class="hub__line"></span>
-              <span class="hub__pill"><svg><use href="#i-wa"/></svg>Contato pelo WhatsApp</span>
-              <span class="hub__pill hub__pill--ghost"><svg><use href="#i-list"/></svg>Solicitação no painel</span>
+            <div class="hub flow" data-flow="rail">
+              <svg class="flow__rail" aria-hidden="true"><path class="flow__base"/></svg>
+              <span class="flow__dot" aria-hidden="true"></span>
+              <button type="button" class="hub__pill flow__item is-lit" aria-pressed="true"><span class="flow__ico"><img src="assets/mark-branco.svg" alt=""></span>Seu site profissional</button>
+              <button type="button" class="hub__pill hub__pill--2 flow__item" aria-pressed="false"><span class="flow__ico"><svg aria-hidden="true"><use href="#i-wa"/></svg></span>Contato pelo WhatsApp</button>
+              <button type="button" class="hub__pill hub__pill--3 flow__item" aria-pressed="false"><span class="flow__ico"><svg aria-hidden="true"><use href="#i-list"/></svg></span>Solicitação no painel</button>
             </div>
           </article>
 
@@ -300,10 +323,12 @@
               <h3>Automação empresarial</h3>
               <p>Menos tarefa repetida e menos digitação duplicada, com integração entre ferramentas quando for tecnicamente viável.</p>
             </div>
-            <div class="autoflow" aria-hidden="true">
-              <span class="af" style="--i:0"><svg><use href="#i-list"/></svg>Pedido no site</span><i class="af__link" style="--i:0"></i>
-              <span class="af" style="--i:1"><svg><use href="#i-layout"/></svg>Painel atualizado</span><i class="af__link" style="--i:1"></i>
-              <span class="af" style="--i:2"><svg><use href="#i-bell"/></svg>Aviso automático</span>
+            <div class="autoflow flow" data-flow="rail">
+              <svg class="flow__rail" aria-hidden="true"><path class="flow__base"/></svg>
+              <span class="flow__dot" aria-hidden="true"></span>
+              <button type="button" class="af flow__item is-lit" aria-pressed="true"><span class="flow__ico"><svg aria-hidden="true"><use href="#i-list"/></svg></span>Pedido no site</button>
+              <button type="button" class="af flow__item" aria-pressed="false"><span class="flow__ico"><svg aria-hidden="true"><use href="#i-layout"/></svg></span>Painel atualizado</button>
+              <button type="button" class="af flow__item" aria-pressed="false"><span class="flow__ico"><svg aria-hidden="true"><use href="#i-bell"/></svg></span>Aviso automático</button>
             </div>
             <svg class="lines" viewBox="0 0 800 200" preserveAspectRatio="none" aria-hidden="true">
               <g class="lines__base"><path d="M0 40H260L290 70H800"/><path d="M0 80H200L240 120H800"/><path d="M0 120H320L340 100H800"/><path d="M0 160H420L440 140H800"/><path d="M0 190H520L540 170H800"/></g>
@@ -318,14 +343,13 @@
               <p>Quem conversa com você é quem projeta e desenvolve. <b>Sem call center</b> e sem repassar seu projeto para terceiros.</p>
             </div>
             <div class="codewin" aria-hidden="true">
-              <div class="codewin__bar"><i></i><i></i><i></i></div>
+              <div class="codewin__bar"><i></i><i></i><i></i><span class="codewin__seal"><img src="assets/mark-branco.svg" alt="" width="12" height="12">SatoTech</span></div>
               <pre class="code" data-type><span class="cl"><span class="c-k">const</span> projeto = {</span>
 <span class="cl">  cliente: <span class="c-s">"sua empresa"</span>,</span>
 <span class="cl">  proposta: <span class="c-s">"antes de começar"</span>,</span>
 <span class="cl">  suporte: [<span class="c-s">"pt"</span>, <span class="c-s">"ja"</span>],</span>
 <span class="cl">};</span></pre>
             </div>
-            <span class="devbadge" aria-hidden="true"><img src="assets/mark-branco.svg" alt="" width="40" height="40"><small>SatoTech</small></span>
           </article>
         </div>
       </div>
@@ -360,7 +384,7 @@
         <div class="iconrow" data-reveal data-delay="300" role="group" aria-label="Toque num ícone para ver essa etapa no painel">
           <button type="button" class="ic" data-k="visit" aria-label="Visitante no site" aria-pressed="false"><svg aria-hidden="true"><use href="#i-globe"/></svg></button><button type="button" class="ic c-wa" data-k="wa" aria-label="Mensagem no WhatsApp" aria-pressed="false"><svg aria-hidden="true"><use href="#i-wa"/></svg></button><button type="button" class="ic" data-k="cal" aria-label="Agendamento" aria-pressed="false"><svg aria-hidden="true"><use href="#i-cal"/></svg></button><button type="button" class="ic" data-k="form" aria-label="Formulário do site" aria-pressed="false"><svg aria-hidden="true"><use href="#i-list"/></svg></button><button type="button" class="ic c-acc" data-k="hub" aria-label="Conecta+ organiza" aria-pressed="false"><img src="assets/mark-branco.svg" alt=""></button><button type="button" class="ic" data-k="team" aria-label="Histórico do cliente" aria-pressed="false"><svg aria-hidden="true"><use href="#i-users"/></svg></button><button type="button" class="ic" data-k="bell" aria-label="Aviso ao cliente" aria-pressed="false"><svg aria-hidden="true"><use href="#i-bell"/></svg></button><button type="button" class="ic" data-k="done" aria-label="Tudo registrado" aria-pressed="false"><svg aria-hidden="true"><use href="#i-layers"/></svg></button>
         </div>
-        <p class="iconrow__cap" id="demoCap" aria-live="polite">Toque num ícone para ver a etapa no painel</p>
+        <p class="iconrow__cap" id="demoCap" aria-live="polite"><b>Toque num ícone</b><span>para ver cada etapa no painel</span></p>
 
         <div class="demo__card" data-reveal data-delay="150" id="demo">
           <div class="demo__stage">
@@ -581,11 +605,11 @@
         </div>
         <div class="footer__col"><h4>Soluções</h4><a href="#solucoes">Sites profissionais</a><a href="#solucoes">Sistemas de gestão</a><a href="#problema">Automação empresarial</a><a href="#conecta">Conecta+</a></div>
         <div class="footer__col"><h4>Navegação</h4><a href="#problema">O problema</a><a href="#solucoes">Como trabalhamos</a><a href="#planos">Planos</a><a href="#faq">Perguntas frequentes</a><a href="#quem">Quem está por trás</a></div>
-        <div class="footer__col"><h4>Idiomas</h4><a href="https://satotech.jp/">Português</a><a href="https://satotech.jp/ja/" lang="ja">日本語</a><a href="https://satotech.jp/en/" lang="en">English</a></div>
+        <div class="footer__col footer__langs"><h4>Idiomas</h4><button type="button" data-lang="pt" lang="pt-BR" translate="no">Português</button><button type="button" data-lang="en" lang="en" translate="no">English</button><button type="button" data-lang="ja" lang="ja" translate="no">日本語</button><button type="button" data-lang="es" lang="es" translate="no">Español</button></div>
         <div class="footer__col"><h4>Contato</h4><a href="#" data-wa="Olá! Vim pelo site da SatoTech.">WhatsApp +81 90-6464-0042</a><a href="mailto:satotech.jp@gmail.com">satotech.jp@gmail.com</a><a href="https://www.instagram.com/satotech.jp/" target="_blank" rel="noopener">@satotech.jp no Instagram</a><span class="muted">Atendimento online em todo o Japão</span></div>
       </div>
       <div class="footer__mid">
-        <div class="footer__seals" aria-hidden="true"><span>PT</span><span lang="ja">日本</span><span>EN</span></div>
+        <div class="footer__seals" aria-hidden="true" translate="no"><span>PT</span><span>EN</span><span lang="ja">日本</span><span>ES</span></div>
         <p class="footer__news">Acompanhe novidades, projetos e dicas no Instagram da SatoTech.</p>
         <a href="https://www.instagram.com/satotech.jp/" target="_blank" rel="noopener" class="footer__follow"><span>@satotech.jp</span><b><svg><use href="#i-right"/></svg></b></a>
       </div>
@@ -596,7 +620,9 @@
     </div>
   </footer>
 
-  <script src="land-dots.js" defer></script>
-  <script src="script.js" defer></script>
+  <script src="land-dots.js?v=5" defer></script>
+  <script src="i18n-dict.js?v=5" defer></script>
+  <script src="i18n.js?v=5" defer></script>
+  <script src="script.js?v=5" defer></script>
 </body>
 </html>
