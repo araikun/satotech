@@ -305,6 +305,27 @@
   /* Inicialização dos indicadores e estado */
   const initInd = () => { moveInd(tabs, $(".is-active", tabs)); moveInd(sw, $(".is-active", sw)); };
   (document.fonts ? document.fonts.ready : Promise.resolve()).then(initInd);
-  addEventListener("resize", initInd);
+  /* Rotação: guarda a seção que está no topo da tela e a fração já rolada dela;
+     quando a largura muda (girar o celular), volta exatamente para o mesmo ponto */
+  const secs = $$("main > section, .footer");
+  let anchor = null, lastW = innerWidth;
+  const saveAnchor = () => {
+    const y = scrollY + 1;
+    const s = secs.find((el) => el.offsetTop + el.offsetHeight > y);
+    if (s) anchor = [s, (y - s.offsetTop) / s.offsetHeight];
+  };
+  addEventListener("scroll", () => { if (innerWidth === lastW) saveAnchor(); }, { passive: true });
+  saveAnchor();
+  const onRotate = () => {
+    initInd();
+    if (innerWidth !== lastW) {
+      lastW = innerWidth;
+      globes.forEach((g) => g.resize());
+      if (anchor && scrollY > 0) { const [s, f] = anchor; scrollTo({ top: Math.round(s.offsetTop + f * s.offsetHeight) - 1, behavior: "instant" }); }
+    }
+    onScroll();
+  };
+  addEventListener("resize", onRotate);
+  addEventListener("orientationchange", () => setTimeout(onRotate, 250));
   onScroll();
 })();
