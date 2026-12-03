@@ -59,14 +59,16 @@
   const skipLoader = reduce || root.classList.contains("no-loader");
   if (skipLoader) {
     dropLoader();
+    root.classList.add("risen");
     requestAnimationFrame(() => { heroSeq(); startReveals(); });
   } else {
     setTimeout(() => {
       sessionStorage.setItem("st-loaded", "1");
       heroSeq();
       startReveals();
-      setTimeout(dropLoader, 900);
-    }, 2200);
+      setTimeout(dropLoader, 1300);
+      setTimeout(() => root.classList.add("risen"), 1500);
+    }, 2150);
   }
 
   /* ---------- Pílula flutuante depois do hero ---------- */
