@@ -226,7 +226,7 @@
       if (this.o.halo) { g.fillStyle = halo; g.beginPath(); g.arc(cx, cy, R * 1.22, 0, 7); g.fill(); }
       const s = g.createRadialGradient(cx, cy - R * .25, R * .1, cx, cy, R);
       s.addColorStop(0, "#0f1d17"); s.addColorStop(.7, "#0b1410"); s.addColorStop(this.o.halo ? .88 : .94, "#06281a");
-      s.addColorStop(this.o.halo ? .96 : .99, `rgba(${A},.95)`); s.addColorStop(1, this.o.halo ? `rgba(${this.accent2},1)` : `rgba(${A},.6)`);
+      s.addColorStop(this.o.halo ? .96 : .99, `rgba(${A},${this.o.halo ? .95 : .22})`); s.addColorStop(1, this.o.halo ? `rgba(${this.accent2},1)` : `rgba(${A},.3)`);
       g.fillStyle = s; g.beginPath(); g.arc(cx, cy, R, 0, 7); g.fill();
       this.base = b;
     }

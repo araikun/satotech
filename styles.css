@@ -35,7 +35,7 @@
   --font-head: "Montserrat", "Noto Sans JP", system-ui, sans-serif;  /* títulos, destaques, logotipo */
   --font: "Inter", "Noto Sans JP", system-ui, sans-serif;            /* textos, interface, botões, cards */
   --r: 22px;
-  --max: 1200px;
+  --max: 1324px;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -755,3 +755,19 @@ html.js.ready:not(.risen) .footer { transition: transform 1.4s cubic-bezier(.2, 
 .what__muted { font-size: 14px; max-width: 470px; }
 .marquee { mask-image: linear-gradient(90deg, transparent 0%, transparent 18%, #000 45%); -webkit-mask-image: linear-gradient(90deg, transparent 0%, transparent 18%, #000 45%); }
 @media (max-width: 860px) { .glowcard { min-height: 360px; } }
+
+/* =========================================================
+   Seção 4 — benefícios escuros conferidos com o vídeo (11,5–17 s)
+   Container 1324 px (vale para todas as seções, como na referência);
+   bento com proporções do vídeo: 63/37 · 41/29.5/29.5 · 63/37
+   ========================================================= */
+@media (min-width: 861px) {
+  .bento { grid-template-columns: repeat(24, 1fr); gap: 18px; }
+  .bento > .bcard:nth-child(1), .bento > .bcard:nth-child(6) { grid-column: span 15; }
+  .bento > .bcard:nth-child(2), .bento > .bcard:nth-child(7) { grid-column: span 9; }
+  .bento > .bcard:nth-child(3) { grid-column: span 10; }
+  .bento > .bcard:nth-child(4), .bento > .bcard:nth-child(5) { grid-column: span 7; }
+  .bento > .bcard { min-height: 396px; }
+  .b-globe { min-height: 396px; }
+}
+.b-globe .globe-canvas { opacity: .7; }
