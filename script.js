@@ -343,12 +343,17 @@
   /* ---------- Fluxos de etapas ----------
      Sem toque: um pulso verde percorre o trilho e cada etapa acende ao ser atingida,
      em ciclo. Toque numa etapa: ela acende na hora (só uma ativa), o pulso vai até
-     ela e o ciclo pausa 5 s e continua a partir dali. Roda só com o fluxo visível. */
+     ela e o ciclo pausa 5 s e continua a partir dali. Roda só com o fluxo visível.
+     Metrônomo compartilhado: fluxos com o mesmo ritmo (as pílulas de "Presença
+     digital" e a automação, lado a lado) acendem a mesma etapa juntos. Todo fluxo
+     começa na etapa 1 ao aparecer e volta à 1 quando sai da tela. */
+  const beats = {}; // ritmo → { t0, on: Set }
   const flows = $$("[data-flow]").map((root) => {
     const items = $$(".flow__item", root), rail = root.dataset.flow === "rail";
     const dot = $(".flow__dot", root), base = $(".flow__base", root), svg = $(".flow__rail", root);
     const PERIOD = rail ? 1900 : 2300, TRAVEL = 650;
-    let k = Math.max(0, items.findIndex((x) => x.classList.contains("is-lit"))), timer = 0, hold = 0, litT = 0, vis = false, pts = [];
+    let k = Math.max(0, items.findIndex((x) => x.classList.contains("is-lit"))), timer = 0, hold = 0, litT = 0, vis = false, held = false, pts = [];
+    const B = beats[PERIOD] || (beats[PERIOD] = { t0: 0, on: new Set() }), self = {};
     const ctr = (el) => { const ic = $(".flow__ico", el) || el; return [el.offsetLeft + ic.offsetLeft + ic.offsetWidth / 2, el.offsetTop + ic.offsetTop + ic.offsetHeight / 2]; };
     const tr = (q) => `translate(${q[0]}px, ${q[1]}px)`;
     const measure = () => {
@@ -361,6 +366,7 @@
     };
     const lit = (i) => items.forEach((el, j) => { const on = j === i; el.classList.toggle("is-lit", on); el.setAttribute("aria-pressed", String(on)); });
     const go = (to, user) => {
+      if (to === k && !user) return; // mesma etapa: nada a fazer
       const from = k; k = to; clearTimeout(litT);
       if (!rail || !pts.length) return lit(to);
       if (user) lit(to); // toque: acende na hora
@@ -377,17 +383,54 @@
       dot.animate([{ transform: tr(a) }, { transform: tr(c), offset: l1 / L }, { transform: tr(b) }], { duration: TRAVEL, easing: "cubic-bezier(.45,0,.25,1)" });
       if (!user) litT = setTimeout(() => lit(to), TRAVEL * 0.9); // acende quando o pulso chega
     };
-    const tick = () => { clearTimeout(timer); if (!vis || reduce) return; timer = setTimeout(() => { go((k + 1) % items.length); tick(); }, PERIOD); };
+    // batida n do metrônomo do grupo = etapa n % total
+    // a batida-alvo é fixada ao agendar (com folga de 40 ms): um timer que dispara
+    // alguns ms antes da batida não gera uma segunda chamada para a mesma etapa
+    const tick = () => {
+      clearTimeout(timer); if (!vis || reduce || held) return;
+      const now = performance.now(), nb = Math.floor((now - B.t0 + 40) / PERIOD) + 1;
+      timer = setTimeout(() => { go(nb % items.length); tick(); }, Math.max(0, B.t0 + nb * PERIOD - now));
+    };
+    const reset = () => { clearTimeout(timer); clearTimeout(litT); k = 0; lit(0); if (rail && pts.length) { dot.getAnimations && dot.getAnimations().forEach((a) => a.cancel()); dot.style.transform = tr(pts[0]); } };
     items.forEach((el, i) => {
-      el.addEventListener("click", () => { clearTimeout(timer); clearTimeout(hold); go(i, true); hold = setTimeout(tick, 5000); });
+      el.addEventListener("click", () => {
+        clearTimeout(timer); clearTimeout(hold); held = true; go(i, true);
+        hold = setTimeout(() => { // retoma a partir da etapa tocada; o vizinho visível segue a mesma fase
+          held = false; B.t0 = performance.now() - k * PERIOD;
+          B.on.forEach((f) => f.tick());
+        }, 5000);
+      });
       if (el.tagName === "LI") el.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); el.click(); } });
     });
     new IntersectionObserver((es) => es.forEach((e) => {
+      if (e.isIntersecting === vis) return;
       vis = e.isIntersecting;
-      if (vis) { measure(); tick(); } else { clearTimeout(timer); clearTimeout(hold); }
+      if (vis) {
+        measure();
+        if (!B.on.size) { B.t0 = performance.now(); reset(); } // primeiro do grupo: começa na etapa 1
+        else { k = Math.floor((performance.now() - B.t0) / PERIOD) % items.length; lit(k); measure(); } // entra na fase do vizinho
+        B.on.add(self); tick();
+      } else { B.on.delete(self); clearTimeout(hold); held = false; reset(); }
     }), { threshold: 0.35 }).observe(root);
-    return { measure };
+    self.tick = tick;
+    self.measure = measure;
+    return self;
   });
+
+  /* ---------- Sequências em CSS começam do início ao aparecer ----------
+     Loops com etapas escalonadas (chips, casos de uso, circuito, orb) ficavam
+     pausados fora da tela e voltavam no meio do ciclo. Ao entrar na tela (com
+     150 px de antecedência, ainda invisível), todas as animações CSS do bloco
+     voltam a 0 ao mesmo tempo: a sequência recomeça na ordem e em fase. */
+  if (document.getAnimations && !reduce) {
+    const restart = (el) => el.getAnimations({ subtree: true }).forEach((a) => { if (a.animationName && a.effect && a.effect.getTiming().iterations === Infinity) a.currentTime = 0; });
+    const seen = new WeakMap();
+    const seqIO = new IntersectionObserver((es) => es.forEach((e) => {
+      if (e.isIntersecting && seen.get(e.target) === false) restart(e.target);
+      seen.set(e.target, e.isIntersecting);
+    }), { rootMargin: "150px 0px" });
+    $$(".hero, .bcard, .what__card, .marquee, .use, .tenant__card, .demo__stage, .circuit, .cta").forEach((el) => seqIO.observe(el));
+  }
 
   /* ---------- Desempenho: animações em loop pausam fora da tela ---------- */
   const offIO = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle("is-off", !e.isIntersecting)), { rootMargin: "150px 0px" });
