@@ -44,26 +44,29 @@
     io.observe(el);
   });
 
-  /* ---------- Loader → sequência do hero ---------- */
+  /* ---------- Loader → página sobe → sequência do hero ----------
+     Tempos medidos no vídeo: loader 0–2,2 s; página sobe 2,2–2,65 s;
+     itens do hero com atrasos relativos à subida (definidos no CSS/HTML). */
   const loader = $("#loader");
+  const root = document.documentElement;
   const heroSeq = () => {
+    root.classList.add("ready");
     const hero = $(".hero");
     $$("[data-reveal],[data-split]", hero).forEach((el) => el.classList.add("in"));
-    setTimeout(() => $("#circuit").classList.add("in"), 900);
+    setTimeout(() => $("#circuit").classList.add("in"), reduce ? 0 : 1700);
   };
-  const skipLoader = reduce || document.documentElement.classList.contains("no-loader");
+  const dropLoader = () => { if (loader && loader.parentNode) loader.parentNode.removeChild(loader); };
+  const skipLoader = reduce || root.classList.contains("no-loader");
   if (skipLoader) {
-    if (loader) loader.remove();
+    dropLoader();
     requestAnimationFrame(() => { heroSeq(); startReveals(); });
   } else {
-    // 0–2,4 s: anel → logo → letras; depois a página sobe por baixo
     setTimeout(() => {
-      loader.classList.add("is-done");
       sessionStorage.setItem("st-loaded", "1");
-      setTimeout(heroSeq, 250);
+      heroSeq();
       startReveals();
-      setTimeout(() => loader.remove(), 1000);
-    }, 2450);
+      setTimeout(dropLoader, 900);
+    }, 2200);
   }
 
   /* ---------- Pílula flutuante depois do hero ---------- */
@@ -206,8 +209,8 @@
       this.R = Math.min(this.w, this.h) * this.o.radius;
       this.cx = this.w / 2; this.cy = this.h / 2;
       const cs = getComputedStyle(document.documentElement);
-      this.accent = cs.getPropertyValue("--accent-rgb").trim() || "255,84,16";
-      const h = (cs.getPropertyValue("--accent-2").trim() || "#ff8a3d").replace("#", "");
+      this.accent = cs.getPropertyValue("--accent-rgb").trim() || "0,166,81";
+      const h = (cs.getPropertyValue("--accent-2").trim() || "#2BC873").replace("#", "");
       this.accent2 = [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16)).join(",");
       this.paintBase();
       if (!this.visible) this.draw(0);
@@ -220,7 +223,7 @@
       halo.addColorStop(0, `rgba(${A},.0)`); halo.addColorStop(.25, `rgba(${this.accent2},.45)`); halo.addColorStop(1, `rgba(${this.accent2},0)`);
       if (this.o.halo) { g.fillStyle = halo; g.beginPath(); g.arc(cx, cy, R * 1.22, 0, 7); g.fill(); }
       const s = g.createRadialGradient(cx, cy - R * .25, R * .1, cx, cy, R);
-      s.addColorStop(0, "#1c0f20"); s.addColorStop(.7, "#120814"); s.addColorStop(this.o.halo ? .88 : .94, "#2a0f0a");
+      s.addColorStop(0, "#0f1d17"); s.addColorStop(.7, "#0b1410"); s.addColorStop(this.o.halo ? .88 : .94, "#06281a");
       s.addColorStop(this.o.halo ? .96 : .99, `rgba(${A},.95)`); s.addColorStop(1, this.o.halo ? `rgba(${this.accent2},1)` : `rgba(${A},.6)`);
       g.fillStyle = s; g.beginPath(); g.arc(cx, cy, R, 0, 7); g.fill();
       this.base = b;
@@ -251,7 +254,7 @@
       }
       for (let b = 0; b < 4; b++) {
         const arr = buckets[b]; if (!arr.length) continue;
-        ctx.globalAlpha = (.25 + b * .22) * this.o.alpha; ctx.fillStyle = "#e9e4f0"; ctx.beginPath();
+        ctx.globalAlpha = (.25 + b * .22) * this.o.alpha; ctx.fillStyle = "#e8edf2"; ctx.beginPath();
         for (let i = 0; i < arr.length; i += 3) { const r = size * (.55 + .45 * arr[i + 2]); ctx.moveTo(arr[i] + r, arr[i + 1]); ctx.arc(arr[i], arr[i + 1], r, 0, 6.283); }
         ctx.fill();
       }

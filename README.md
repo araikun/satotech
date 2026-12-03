@@ -9,14 +9,14 @@ python3 -m http.server 8000
 Depois abra http://localhost:8000. Abrir o `index.html` direto também funciona.
 
 Variantes de vitrine:
-- `?accent=green`: troca o laranja pelo verde da marca SatoTech.
-- `?frame=1`: moldura com glow, como no enquadramento do vídeo de referência.
+
+- `?frame=1`: moldura com glow verde, como no enquadramento do vídeo de referência.
 
 O loader roda uma vez por sessão do navegador. Para vê-lo de novo, abra uma aba nova.
 
 ## Arquivos
 - `index.html`: estrutura e conteúdo, com 12 blocos na ordem da referência.
-- `styles.css`: layout, animações e as duas variantes de cor (`--accent`).
+- `styles.css`: layout, animações e a identidade visual oficial (variáveis travadas em `:root`).
 - `script.js`: loader, reveals, pílula flutuante, globo em canvas, demo Conecta+, abas, acordeão e planos.
 - `land-dots.js`: pontos de terra do globo, gerados a partir do Natural Earth 110m (`world-atlas`).
 - `assets/`: logos e favicons oficiais baixados de satotech.jp. `mark-branco.svg` é um recorte do `logo-branco.svg`.
