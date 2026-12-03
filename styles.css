@@ -113,7 +113,7 @@ h1, h2, h3, h4, p { margin: 0; }
 .pill__logo { width: 38px; height: 38px; border-radius: 11px; background: var(--accent); display: grid; place-items: center; flex: none; }
 .pill__logo img { width: 24px; height: 24px; }
 .pill__links { display: flex; }
-.pill__links a { display: inline-flex; align-items: center; gap: 5px; padding: 0 13px; height: 38px; font-size: 13.5px; color: #dfe1e4; border-radius: 10px; transition: background .25s; }
+.pill__links a { display: inline-flex; align-items: center; gap: 5px; padding: 0 13px; height: 38px; font-size: 13.5px; color: #dfe1e4; border-radius: 10px; transition: background .25s; white-space: nowrap; }
 @media (hover: hover) { .pill__links a:hover { background: rgba(255,255,255,.07); } }
 .pill__links svg { width: 14px; height: 14px; opacity: .8; }
 .pill__cta { height: 38px; padding: 0 18px; display: inline-flex; align-items: center; border-radius: 11px; background: #fff; color: var(--graphite); font-weight: 700; font-size: 13.5px; margin-left: 4px; transition: transform .3s var(--ease); }
@@ -1059,11 +1059,6 @@ html { scroll-padding-top: 104px; }
   .iconrow__cap { font-size: 12.5px; }
 }
 
-/* ---------- 4. Atendimento espalhado: arte centralizada e contida ---------- */
-.b-orb .orb { left: 50%; right: auto; bottom: 24px; width: min(200px, 54%); height: auto; aspect-ratio: 1; transform: translateX(-50%); }
-.b-orb .orb__icon { width: 26%; height: 26%; }
-@media (max-width: 860px), (orientation: landscape) and (max-height: 500px) and (pointer: coarse) { .b-orb { min-height: 470px; } }
-
 /* ---------- 5. Um painel só para tudo: rede animada ---------- */
 .b-chip__vis { inset: 22px 22px auto; height: 200px; }
 .b-chip__net { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
@@ -1200,3 +1195,181 @@ html { scroll-padding-top: 104px; }
   .b-lines .lines__ticks { display: none; }
   .demo__stage { height: 290px; }
 } }
+
+/* =========================================================
+   Rodada 4 — idiomas, fluxos interativos, demo e paisagem
+   ========================================================= */
+/* idioma salvo: o corpo espera as traduções (sem piscar português) */
+.i18n-wait body { visibility: hidden; }
+
+/* ---------- Seletor de idioma (vidro, como a pílula) ---------- */
+.lsel { position: relative; flex: none; }
+.lsel__btn { display: inline-flex; align-items: center; gap: 5px; height: 40px; padding: 0 10px 0 11px; border-radius: 999px; color: #f5f7f9;
+  font-size: 12.5px; font-weight: 700; letter-spacing: .04em; background: rgba(8,10,12,.42); box-shadow: inset 0 0 0 1px rgba(255,255,255,.09);
+  -webkit-tap-highlight-color: transparent; touch-action: manipulation; transition: background .3s, transform .45s var(--spring); }
+.lsel__globe { width: 15px; height: 15px; opacity: .85; }
+.lsel__chev { width: 12px; height: 12px; opacity: .75; transition: transform .45s var(--spring); }
+.lsel.is-open .lsel__btn { background: rgba(255,255,255,.16); }
+.lsel.is-open .lsel__chev { transform: rotate(180deg); }
+.lsel__btn:active { transform: scale(.95); }
+@media (hover: hover) { .lsel__btn:hover { background: rgba(255,255,255,.12); } }
+.lsel__menu { position: absolute; top: calc(100% + 12px); right: -6px; z-index: 120; min-width: 176px; display: grid; gap: 2px; padding: 6px; border-radius: 18px;
+  background: linear-gradient(180deg, rgba(255,255,255,.14) 0%, rgba(255,255,255,.03) 46%, rgba(255,255,255,0) 100%), radial-gradient(130% 170% at 50% -40%, rgba(0,166,81,.26) 0%, rgba(0,166,81,0) 62%), rgba(16,19,22,.92);
+  -webkit-backdrop-filter: blur(22px) saturate(190%) brightness(.9); backdrop-filter: blur(22px) saturate(190%) brightness(.9);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.28), inset 0 0 0 1px rgba(255,255,255,.12), 0 18px 40px -14px rgba(0,0,0,.6);
+  visibility: hidden; opacity: 0; transform: translateY(-8px) scale(.94); transform-origin: calc(100% - 30px) -10px;
+  transition: opacity .18s ease, transform .3s var(--ease), visibility 0s .3s; }
+.pill .lsel__menu { -webkit-backdrop-filter: none; backdrop-filter: none; background: linear-gradient(180deg, rgba(255,255,255,.08) 0%, rgba(255,255,255,0) 46%), radial-gradient(130% 170% at 50% -40%, rgba(0,166,81,.22) 0%, rgba(0,166,81,0) 62%), #121518; } /* blur aninhado dentro do blur da pílula falha no Chromium/WebKit */
+.lsel.is-open .lsel__menu { visibility: visible; opacity: 1; transform: none; transition: opacity .2s ease, transform .55s var(--spring-soft), visibility 0s; }
+.lsel__menu button { display: flex; align-items: center; gap: 12px; height: 44px; padding: 0 12px; border-radius: 12px; color: #e9ecef; font-size: 14px; text-align: left;
+  -webkit-tap-highlight-color: transparent; touch-action: manipulation; transition: background .2s; }
+.lsel__menu button b { display: inline-grid; place-items: center; width: 30px; height: 24px; border-radius: 7px; font-size: 11px; letter-spacing: .04em; background: rgba(255,255,255,.08); color: #cfd3d8; }
+.lsel__menu button[aria-checked="true"] { background: rgba(0,166,81,.2); color: #fff; }
+.lsel__menu button[aria-checked="true"] b { background: var(--green); color: #fff; }
+.lsel__menu button[aria-checked="true"]::after { content: ""; margin-left: auto; width: 6px; height: 6px; border-radius: 50%; background: var(--green-2); box-shadow: 0 0 8px var(--green-2); }
+@media (hover: hover) { .lsel__menu button:hover { background: rgba(255,255,255,.08); } }
+.lsel__menu button:active { background: rgba(255,255,255,.12); }
+/* no header do hero: mesmo vidro do botão "Fale conosco" */
+.header__cta { align-items: center; }
+.header__cta .lsel__btn { height: 36px; background: rgba(255,255,255,.06); box-shadow: inset 0 0 0 1px rgba(255,255,255,.14); }
+.js .header__cta .lsel { opacity: 0; transform: translateY(-6px); transition: opacity .5s var(--ease) 1.3s, transform .6s var(--ease) 1.3s; }
+.ready .header__cta .lsel { opacity: 1; transform: none; }
+/* topbar e rodapé: os links de idioma agora são botões desta página */
+.topbar__lang button { color: inherit; font-size: inherit; padding: 2px 0; }
+.topbar__lang button[aria-pressed="true"] { color: #fff; font-weight: 600; }
+@media (hover: hover) { .topbar__lang button:hover { color: #fff; } }
+.footer__langs button { align-self: flex-start; text-align: left; font-size: 13.5px; color: #76787c; transition: color .25s; }
+.footer__langs button[aria-pressed="true"] { color: var(--green-2); }
+@media (hover: hover) { .footer__langs button:hover { color: #fff; } }
+/* celular: pílula com logo · WhatsApp · idioma · menu */
+@media (max-width: 860px), (orientation: landscape) and (max-height: 500px) and (pointer: coarse) {
+  .pill .lsel__btn { padding: 0 9px 0 10px; }
+  .pill .lsel__globe { display: none; }
+}
+@media (max-width: 380px) { .pill__cta { padding: 0 14px; } }
+
+/* ---------- Japonês: tipografia ---------- */
+html:lang(ja) { line-break: strict; }
+html:lang(ja) body { line-height: 1.7; }
+html:lang(ja) .h2, html:lang(ja) .hero__title, html:lang(ja) h3, html:lang(ja) .what__lead, html:lang(ja) .glowcard__title { letter-spacing: 0; line-height: 1.35; }
+html:lang(ja) [data-split] .w { white-space: normal; }
+
+/* ---------- Paisagem/celular: chips inteiros, sem máscara de fade ----------
+   O marquee rolava fileiras mais largas que o cartão, com fade nas pontas: no celular
+   isso deixava chips pela metade e borrados. Aqui viram uma grade que quebra linha,
+   todos inteiros, e acendem um a um em sequência. */
+@media (max-width: 860px), (orientation: landscape) and (max-height: 500px) and (pointer: coarse) {
+  .marquee { -webkit-mask-image: none; mask-image: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 126px), 1fr)); gap: 8px; padding: 26px 22px 0 0; }
+  .marquee__row { display: contents; animation: none; }
+  .marquee .tag[aria-hidden="true"] { display: none; }
+  .marquee .tag { height: auto; min-height: 46px; padding: 6px 10px 6px 6px; gap: 8px; white-space: normal; max-width: 100%; font-size: 12.5px; line-height: 1.28;
+    animation: tagOn 14.4s ease-in-out infinite; animation-delay: calc(var(--i, 0) * 1.2s); }
+  .marquee .tag__i { flex: none; }
+}
+@keyframes tagOn { 0%, 7%, 100% { box-shadow: 0 0 0 1px rgba(0,0,0,.05), 0 8px 18px -12px rgba(0,0,0,.25); }
+  2%, 5% { box-shadow: 0 0 0 1.5px rgba(var(--green-rgb), .55), 0 10px 22px -12px rgba(var(--green-rgb), .55); } }
+
+/* ---------- Área segura do iPhone deitado ----------
+   Com viewport-fit=cover o fundo de cada seção vai até a borda física da tela
+   (antes ficavam faixas escuras dos lados); o conteúdo continua dentro da área segura. */
+@media (orientation: landscape) and (max-height: 500px) and (pointer: coarse) {
+  .wrap, .what .wrap { width: min(100% - 32px - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px), 520px); }
+  .footer { padding-bottom: env(safe-area-inset-bottom, 0px); }
+}
+
+/* ---------- Fluxos de etapas (Presença digital, Automação, Como funciona) ---------- */
+.flow__item { position: relative; cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation; text-align: left; }
+.flow__rail { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; z-index: 0; }
+.flow__base { fill: none; stroke: rgba(255,255,255,.12); stroke-width: 2; stroke-linejoin: round; }
+.flow__dot { position: absolute; left: -5px; top: -5px; z-index: 0; width: 10px; height: 10px; border-radius: 50%; pointer-events: none;
+  background: var(--green-2); box-shadow: 0 0 0 4px rgba(var(--green-rgb), .25), 0 0 16px 4px rgba(var(--green-rgb), .7); }
+.flow > .flow__item { z-index: 1; }
+.flow__ico { width: 34px; height: 34px; flex: none; border-radius: 50%; display: grid; place-items: center; background: #1d1f23; color: #c7c9cc;
+  transition: background .3s ease, color .3s ease, box-shadow .3s ease, transform .5s var(--spring); }
+.flow__ico svg { width: 18px; height: 18px; padding: 0; background: none; border-radius: 0; }
+.flow__ico img { width: 17px; height: 17px; opacity: .7; transition: opacity .3s; }
+/* pílulas escuras: apagada = neutra; acesa = verde SatoTech (disco verde, texto claro, brilho) */
+.hub__pill, .af { position: relative; animation: none !important; opacity: 1 !important; color: #c7c9cc; background: #121418;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.08); transition: color .3s ease, box-shadow .35s ease, background .35s ease, transform .5s var(--spring); }
+.hub__pill.is-lit, .af.is-lit { color: var(--green-3); background: #0f1a15; box-shadow: inset 0 0 0 1px rgba(var(--green-rgb), .6), 0 0 26px -6px rgba(var(--green-rgb), .7); }
+.hub__pill.is-lit .flow__ico, .af.is-lit .flow__ico { background: var(--green); color: #fff; box-shadow: 0 0 16px rgba(var(--green-rgb), .7); transform: scale(1.04); }
+.hub__pill.is-lit .flow__ico img, .af.is-lit .flow__ico img { opacity: 1; }
+.hub__pill:active, .af:active { transform: scale(.97); transition-duration: .12s; }
+@media (hover: hover) { .hub__pill:not(.is-lit):hover, .af:not(.is-lit):hover { color: #e6e8eb; box-shadow: inset 0 0 0 1px rgba(255,255,255,.18); } }
+.hub__pill, .af { font-size: 13.5px; line-height: 1.25; white-space: normal; height: auto; min-height: 46px; padding-block: 6px; }
+.hub { gap: 14px; right: 24px; }
+.hub__pill { margin: 0; max-width: 100%; }
+.hub__pill--2 { margin-left: 56px; max-width: calc(100% - 56px); } .hub__pill--3 { margin-left: 92px; max-width: calc(100% - 92px); }
+.af svg { padding: 0; background: none; border-radius: 0; }
+.af__link { display: none !important; }
+.autoflow { gap: 22px; }
+/* passos do "Como funciona?": o número acende e uma linha verde percorre o topo do card */
+.step { position: relative; overflow: hidden; outline-offset: 4px; transition: transform .45s var(--spring), box-shadow .35s ease; }
+.step__n { animation: none !important; transition: background .3s ease, box-shadow .3s ease, transform .5s var(--spring); }
+.step::before { content: ""; position: absolute; left: 0; top: 0; height: 3px; width: 100%; background: linear-gradient(90deg, var(--green), var(--green-2)); transform: scaleX(0); transform-origin: left; }
+.step.is-lit { box-shadow: 0 0 0 1.5px rgba(var(--green-rgb), .5), 0 22px 40px -24px rgba(var(--green-rgb), .45); }
+.step.is-lit .step__n { background: var(--green); box-shadow: 0 8px 20px -6px rgba(var(--green-rgb), .7); transform: scale(1.06); }
+.step.is-lit::before { animation: stepLine 2.3s linear forwards; }
+@keyframes stepLine { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.step:active { transform: scale(.98); }
+
+/* ---------- Direto com quem desenvolve: código logo abaixo do texto, selo na barra ---------- */
+.b-dev { min-height: 0; }
+.b-dev .bcard__txt { padding-bottom: 20px; }
+.b-dev .codewin { position: relative; right: auto; bottom: auto; width: auto; margin: 0 20px 20px; border-radius: 14px; padding: 10px 16px 16px; flex: 1 1 auto; }
+.codewin__bar { align-items: center; }
+.codewin__seal { margin-left: auto; display: inline-flex; align-items: center; gap: 5px; height: 20px; padding: 0 8px 0 5px; border-radius: 999px;
+  background: linear-gradient(160deg, var(--green-2), var(--green)); color: #fff; font-size: 10px; font-weight: 700; letter-spacing: .03em;
+  box-shadow: 0 4px 12px -4px rgba(var(--green-rgb), .8); }
+.codewin__seal img { width: 12px; height: 12px; }
+.b-dev .codewin pre { font-size: 12px; line-height: 1.8; white-space: pre-wrap; word-break: break-word; }
+@media (max-width: 860px), (orientation: landscape) and (max-height: 500px) and (pointer: coarse) { .b-dev .codewin { margin: 0 16px 16px; flex: none; } }
+
+/* ---------- Demo Conecta+: 8 botões com resposta inconfundível ---------- */
+.iconrow .ic { width: 52px; height: 52px; touch-action: manipulation; color: #5b6068; background: #fff;
+  transition: transform .45s var(--spring), box-shadow .2s ease, background-color .08s linear, color .08s linear; }
+.iconrow svg { width: 22px; height: 22px; }
+.iconrow .c-wa { color: #5b6068; }
+.iconrow .c-acc { background: #fff; }
+.iconrow .c-acc img { width: 22px; filter: brightness(0) opacity(.62); transition: filter .25s; }
+/* ativo: preenchimento verde, ícone branco, anel e brilho */
+.iconrow .ic.is-active, .iconrow .ic.c-acc.is-active { background: var(--green); color: #fff; transform: translateY(-3px) scale(1.08);
+  box-shadow: 0 0 0 4px rgba(var(--green-rgb), .22), 0 14px 26px -10px rgba(var(--green-rgb), .8); }
+.iconrow .ic.is-active img { filter: none; }
+.iconrow .ic:active { transform: scale(.92); transition-duration: .08s; }
+.iconrow__cap { margin-top: 18px; min-height: 48px; display: grid; justify-items: center; align-content: start; gap: 2px; font-size: 13px; line-height: 1.4; transition: none; }
+.iconrow__cap b { font-size: 14.5px; font-weight: 700; color: var(--green-dark); }
+.iconrow__cap span { font-weight: 500; color: #4f555d; }
+.iconrow__cap.is-new { animation: capIn .32s var(--ease) both; }
+@keyframes capIn { from { opacity: 0; transform: translateY(6px); } }
+@media (max-width: 560px), (orientation: landscape) and (max-height: 500px) and (pointer: coarse) {
+  .iconrow .ic { width: 48px; height: 48px; }
+  .iconrow svg { width: 21px; height: 21px; }
+  .iconrow { gap: 8px; }
+  .iconrow__cap { font-size: 12.5px; }
+}
+/* retrato: 4 × 2 botões grandes (≥ 44 px de toque) em vez de 8 apertados numa linha */
+@media (max-width: 560px) and (orientation: portrait), (max-width: 480px) {
+  .iconrow { display: grid; grid-template-columns: repeat(4, 54px); justify-content: center; gap: 12px 18px; }
+  .iconrow .ic { width: 54px; height: 54px; }
+}
+/* rodapé no celular: 2 colunas (3 colunas cortavam "Português"/"Languages" e quebravam o telefone) */
+@media (max-width: 560px), (orientation: landscape) and (max-height: 500px) and (pointer: coarse) {
+  .footer__top { grid-template-columns: 1fr 1fr; gap: 34px 24px; }
+  .footer__col { min-width: 0; overflow-wrap: anywhere; }
+  .footer__col a[data-wa] { white-space: nowrap; }
+}
+html:not(:lang(ja)) .marquee .tag { word-break: keep-all; }
+
+/* ===== Rodada 5 · Demo: uma célula, um item, troca atômica =====
+   Só o contêiner (.cell) faz fade de opacity; o ticket dentro não anima
+   (nada de transform/keyframes no ticket, que o WebKit pode compor fora de ordem). */
+.board__slot { display: block; }
+.cell { transition: opacity .15s ease; will-change: opacity; }
+.cell.is-swap { opacity: 0; }
+.cell .ticket, .cell .ticket.is-new, .cell .ticket.skel, .cell .ticket.is-out { animation: none !important; transform: none !important; }
+.cell .ticket.ghost { opacity: 1; background: #f7f8fa; box-shadow: inset 0 0 0 1px rgba(15,17,21,.06); }
+.cell .ticket.ghost b { color: #8a8d92; }
+.cell .ticket.ghost > span { color: #9a9ca0; }
+.cell .ticket.ghost small { background: #eceef1; color: #7d8086; }
+@media (prefers-reduced-motion: reduce) { .cell { transition: none; } }

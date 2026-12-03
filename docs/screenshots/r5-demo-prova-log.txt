@@ -1,0 +1,44 @@
+0.2s  Aguardando solicitação | Cliente anterior | Cliente anterior
+0.6s  Aguardando solicitação | Cliente anterior | Cliente anterior
+1.0s  Aguardando solicitação | Cliente anterior | Cliente anterior
+1.5s  Aguardando solicitação | Cliente anterior | Cliente anterior
+2.0s  Aguardando solicitação | Cliente anterior | Cliente anterior
+2.5s  Aguardando solicitação | Cliente anterior | Cliente anterior
+3.0s  Aguardando solicitação | Cliente anterior | Cliente anterior
+3.5s  Aguardando solicitação | Cliente anterior | Cliente anterior
+4.0s  Aguardando solicitação | Cliente anterior | Cliente anterior
+4.5s  Nova solicitação · sit | Cliente anterior | Cliente anterior
+5.0s  Nova solicitação · sit | Cliente anterior | Cliente anterior
+5.5s  Nova solicitação · sit | Cliente anterior | Cliente anterior
+6.0s  Aguardando solicitação | Nova solicitação · sit | Cliente anterior
+6.5s  Aguardando solicitação | Nova solicitação · sit | Cliente anterior
+7.0s  Aguardando solicitação | Nova solicitação · sit | Cliente anterior
+7.5s  Aguardando solicitação | Nova solicitação · sit | Cliente anterior
+8.0s  Aguardando solicitação | Cliente anterior | Nova solicitação · sit
+8.5s  Aguardando solicitação | Cliente anterior | Nova solicitação · sit
+9.0s  Aguardando solicitação | Cliente anterior | Nova solicitação · sit
+9.5s  Aguardando solicitação | Cliente anterior | Nova solicitação · sit
+10.0s  Aguardando solicitação | Cliente anterior | Nova solicitação · sit
+10.5s  Aguardando solicitação | Cliente anterior | Nova solicitação · sit
+11.0s  Aguardando solicitação | Cliente anterior | Nova solicitação · sit
+11.5s  Aguardando solicitação | Cliente anterior | Cliente anterior
+12.0s  Aguardando solicitação | Cliente anterior | Cliente anterior
+12.5s  Aguardando solicitação | Cliente anterior | Cliente anterior
+13.0s  Aguardando solicitação | Cliente anterior | Cliente anterior
+13.5s  Nova solicitação · sit | Cliente anterior | Cliente anterior
+14.0s  Nova solicitação · sit | Cliente anterior | Cliente anterior
+14.5s  Nova solicitação · sit | Cliente anterior | Cliente anterior
+15.0s  Aguardando solicitação | Nova solicitação · sit | Cliente anterior
+15.6s  Aguardando solicitação | Nova solicitação · sit | Cliente anterior
+16.0s  Aguardando solicitação | Nova solicitação · sit | Cliente anterior
+16.5s  Aguardando solicitação | Nova solicitação · sit | Cliente anterior
+17.1s  Aguardando solicitação | Cliente anterior | Nova solicitação · sit
+17.5s  Aguardando solicitação | Cliente anterior | Nova solicitação · sit
+18.0s  Aguardando solicitação | Cliente anterior | Nova solicitação · sit
+18.5s  Aguardando solicitação | Cliente anterior | Nova solicitação · sit
+19.0s  Aguardando solicitação | Cliente anterior | Nova solicitação · sit
+19.5s  Aguardando solicitação | Cliente anterior | Nova solicitação · sit
+20.0s  Aguardando solicitação | Cliente anterior | Nova solicitação · sit
+20.6s  Aguardando solicitação | Cliente anterior | Cliente anterior
+21.0s  Aguardando solicitação | Cliente anterior | Cliente anterior
+21.5s  Aguardando solicitação | Cliente anterior | Cliente anterior

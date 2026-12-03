@@ -90,6 +90,9 @@ satotech/
 ├── styles.css      # identidade visual, layout, animações; blocos "Seção N" com os ajustes conferidos no vídeo
 ├── script.js       # loader, reveals, pílula, abas, marquee, planos, FAQ, demo Conecta+, globo
 ├── land-dots.js    # pontos de terra do globo (malha de 2,8°)
+├── i18n.js         # idiomas: coleta o texto PT do HTML, aplica EN/JA/ES, seletor, localStorage, <html lang>
+├── i18n-dict.js    # dicionário: chave = texto em português, valor = [en, ja, es]
+├── version.json    # número da versão publicada (ver "Publicação")
 ├── assets/         # logos e favicons oficiais (satotech.jp) + variantes para fundo escuro
 │   ├── logo-principal.svg / logo-branco.svg / logo-dark.svg
 │   ├── mark-branco.svg / mark-dark.svg      # o "S" sozinho
@@ -111,6 +114,20 @@ Depois abra http://localhost:8000. Abrir o `index.html` direto no navegador tamb
 - O loader roda **uma vez por sessão** do navegador. Para vê-lo de novo, abra uma aba nova.
 - `?frame=1` mostra a moldura com glow verde, que imita o enquadramento do vídeo de referência.
 
+## Idiomas (PT, EN, 日本語, ES)
+
+- Português é o padrão. A escolha fica salva em `localStorage` (`st-lang`) e muda o `<html lang>`.
+  `?lang=en|ja|es|pt` força um idioma (útil para testar e para links).
+- O HTML continua sendo a única fonte do conteúdo em português. `i18n.js` lê os textos e atributos
+  (`aria-label`, `alt`, `data-wa`, `title`...) antes do `script.js` rodar e troca pelo valor de
+  `i18n-dict.js`. Os textos do demo (tickets, etapas, legenda) passam por `I18N.t()` no `script.js`.
+- **Texto novo ou alterado no HTML precisa de entrada no dicionário**, com a chave igual ao texto PT.
+  Para conferir, abra o site e rode `I18N.missing()` no console: a lista deve vir vazia.
+- Nos títulos animados em japonês (`data-split`), os espaços do valor JA marcam onde a linha pode
+  quebrar. Eles não aparecem na tela.
+- Nomes que não se traduzem: SatoTech, Conecta+, Minoru Sato. O link do WhatsApp é o mesmo; só a
+  mensagem pronta muda de idioma.
+
 ## Publicação (GitHub Pages)
 
 O site é publicado pelo GitHub Pages a partir da branch `main`, pasta raiz:
@@ -120,6 +137,10 @@ O site é publicado pelo GitHub Pages a partir da branch `main`, pasta raiz:
 3. Em **Branch**, escolha **`main`** e a pasta **`/ (root)`**, e clique em **Save**.
 4. Aguarde o deploy em **Actions** ("pages build and deployment"). O site fica em
    **https://araikun.github.io/satotech/**.
+
+**A cada publicação, suba a versão:** troque `?v=N` em todos os `<link>`/`<script>` do `index.html`
+e o mesmo número em `version.json`. O Pages manda cache de 10 min e o Safari pode restaurar abas
+antigas. Com a versão nova, quem estiver com a página aberta recarrega sozinho uma vez ao voltar para a aba.
 
 Os caminhos dos arquivos são relativos, e só `og:url`/`og:image` usam a URL absoluta do Pages.
 Se o site passar para um domínio próprio, atualize essas duas tags em `index.html`.
