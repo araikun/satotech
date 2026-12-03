@@ -47,8 +47,13 @@ Os planos são **sob proposta**: o valor é definido antes de começar, com esco
   ponto da seção em que estava.
 - Animações que dependiam de hover têm equivalente no toque: o card no centro da tela ganha o destaque do
   hover, e botões respondem ao toque. O marquee não congela mais depois de um toque.
+- Demo do Conecta+: os 8 ícones são botões. Tocar num deles mostra aquela etapa no quadro (com legenda) e
+  pausa o ciclo por 9 s. O quadro usa células fixas: um ticket por célula, sem texto empilhado, altura estável.
+- Animações em loop pausam quando a seção sai da tela (desempenho no celular).
 - O menu superior (pílula e header ao rolar) é de vidro ("liquid glass": `backdrop-filter` blur + saturate,
-  tingido de grafite/verde). Onde o navegador não suporta, vira grafite sólido.
+  tingido de grafite/verde). Onde o navegador não suporta, vira grafite sólido. O `-webkit-backdrop-filter`
+  usa valores literais: o Safari do iPhone ignora o efeito quando ele vem de uma variável CSS. O hambúrguer vira X
+  e o menu abre com mola (easing `linear()` tipo iOS, com fallback).
 
 ## Identidade visual
 
