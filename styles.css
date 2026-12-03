@@ -840,3 +840,10 @@ html.js.ready:not(.risen) .footer { transition: transform 1.4s cubic-bezier(.2, 
 .ocard a { margin-top: auto; padding-top: 26px; font-size: 15px; }
 .js .footer__brand img[data-reveal] { opacity: 1; filter: none; transform: none; clip-path: inset(0 74% 0 0); transition: clip-path .4s steps(8, end) .35s; }
 .js .footer__brand img[data-reveal].in { clip-path: inset(0 0 0 0); }
+@media (max-width: 860px) { .what__grid { grid-template-columns: 1fr; } }
+@media (max-width: 560px) {
+  .acc { gap: 12px; }
+  .acc__q { gap: 16px; padding: 22px 20px; font-size: 16px; }
+  .acc__a p { padding: 0 20px 24px 56px; font-size: 15px; }
+}
+.acc__item { background: #15181d; box-shadow: inset 0 0 0 1px rgba(245,247,249,.05); } .acc__item.is-open { background: linear-gradient(180deg, #1b1f25, #15181d); }
