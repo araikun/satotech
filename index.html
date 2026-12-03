@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SatoTech — Desenvolvimento de Software sob Medida</title>
+  <meta name="description" content="SatoTech desenvolve sistemas web, aplicativos e automações sob medida para empresas. Do escopo ao deploy, com prazo e custo definidos.">
+  <meta name="theme-color" content="#0b0f17">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="SatoTech — Desenvolvimento de Software sob Medida">
+  <meta property="og:description" content="Sistemas web, apps e automações para empresas. Escopo fechado, entregas semanais, código seu.">
+  <meta property="og:locale" content="pt_BR">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="header" id="topo">
+    <div class="container header__inner">
+      <a href="#topo" class="logo" aria-label="SatoTech — início">
+        <span class="logo__mark" aria-hidden="true">&lt;/&gt;</span>
+        <span>Sato<strong>Tech</strong></span>
+      </a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="nav" aria-label="Abrir menu">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="nav" id="nav" aria-label="Principal">
+        <a href="#servicos">Serviços</a>
+        <a href="#processo">Processo</a>
+        <a href="#stack">Tecnologia</a>
+        <a href="#faq">FAQ</a>
+        <a href="#" class="btn btn--sm btn--primary" data-whatsapp="Olá! Vim pelo site e quero um orçamento.">Falar no WhatsApp</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container hero__grid">
+        <div class="hero__text">
+          <p class="eyebrow">Software house</p>
+          <h1>Software sob medida que <span class="grad">resolve o problema do seu negócio</span>.</h1>
+          <p class="lead">Sistemas web, aplicativos e automações construídos para a sua operação — não adaptados dela. Escopo claro, entregas semanais e o código fica com você.</p>
+          <div class="hero__cta">
+            <a href="#" class="btn btn--primary" data-whatsapp="Olá! Quero conversar sobre um projeto de software.">Solicitar orçamento</a>
+            <a href="#servicos" class="btn btn--ghost">Ver serviços</a>
+          </div>
+          <ul class="hero__points">
+            <li>Resposta em até 1 dia útil</li>
+            <li>Proposta com prazo e valor fechados</li>
+          </ul>
+        </div>
+        <div class="hero__visual" aria-hidden="true">
+          <div class="code-card">
+            <div class="code-card__bar"><i></i><i></i><i></i><span>projeto.ts</span></div>
+<pre><code><span class="k">const</span> projeto = <span class="k">await</span> satotech.<span class="f">iniciar</span>({
+  problema: <span class="s">"processo manual e lento"</span>,
+  prazo: <span class="s">"definido na proposta"</span>,
+  entregas: <span class="s">"semanais"</span>,
+});
+
+projeto.<span class="f">deploy</span>(); <span class="c">// ✔ em produção</span></code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVIÇOS -->
+    <section class="section" id="servicos">
+      <div class="container">
+        <header class="section__head">
+          <p class="eyebrow">Serviços</p>
+          <h2>O que construímos</h2>
+          <p>Foco em software que gera receita ou elimina custo operacional.</p>
+        </header>
+        <div class="cards">
+          <article class="card">
+            <div class="card__icon" aria-hidden="true">▣</div>
+            <h3>Sistemas web</h3>
+            <p>ERPs enxutos, painéis administrativos, portais de clientes e SaaS. Multiusuário, com permissões e relatórios.</p>
+          </article>
+          <article class="card">
+            <div class="card__icon" aria-hidden="true">▤</div>
+            <h3>Aplicativos mobile</h3>
+            <p>Apps iOS e Android com base de código única, publicados nas lojas e integrados ao seu backend.</p>
+          </article>
+          <article class="card">
+            <div class="card__icon" aria-hidden="true">⟳</div>
+            <h3>Automação e integrações</h3>
+            <p>Conectamos ERPs, planilhas, gateways de pagamento e APIs para eliminar retrabalho e digitação manual.</p>
+          </article>
+          <article class="card">
+            <div class="card__icon" aria-hidden="true">◎</div>
+            <h3>Sites e landing pages</h3>
+            <p>Páginas rápidas, otimizadas para SEO e conversão, com métricas configuradas desde o primeiro dia.</p>
+          </article>
+          <article class="card">
+            <div class="card__icon" aria-hidden="true">✦</div>
+            <h3>IA aplicada</h3>
+            <p>Chatbots de atendimento, extração de dados de documentos e assistentes internos usando modelos de linguagem.</p>
+          </article>
+          <article class="card">
+            <div class="card__icon" aria-hidden="true">⚙</div>
+            <h3>Sustentação e evolução</h3>
+            <p>Manutenção, correções, monitoramento e novas funcionalidades em sistemas existentes — nossos ou de terceiros.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROCESSO -->
+    <section class="section section--alt" id="processo">
+      <div class="container">
+        <header class="section__head">
+          <p class="eyebrow">Processo</p>
+          <h2>Do problema ao software em produção</h2>
+          <p>Previsibilidade é o que separa um projeto entregue de um projeto abandonado.</p>
+        </header>
+        <ol class="steps">
+          <li class="step">
+            <span class="step__n">01</span>
+            <h3>Diagnóstico</h3>
+            <p>Conversa para entender o problema, o fluxo atual e o resultado esperado. Sem custo.</p>
+          </li>
+          <li class="step">
+            <span class="step__n">02</span>
+            <h3>Proposta</h3>
+            <p>Escopo detalhado, cronograma por etapas e valor fechado. Você sabe exatamente o que vai receber.</p>
+          </li>
+          <li class="step">
+            <span class="step__n">03</span>
+            <h3>Desenvolvimento</h3>
+            <p>Entregas semanais em ambiente de teste. Você acompanha e valida cada etapa antes de seguir.</p>
+          </li>
+          <li class="step">
+            <span class="step__n">04</span>
+            <h3>Lançamento e suporte</h3>
+            <p>Deploy, treinamento da equipe e período de garantia para correções após a entrada em produção.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- DIFERENCIAIS + STACK -->
+    <section class="section" id="stack">
+      <div class="container split">
+        <div>
+          <p class="eyebrow">Por que a SatoTech</p>
+          <h2>Compromissos, não promessas</h2>
+          <ul class="checks">
+            <li><strong>Código e propriedade são seus.</strong> Repositório, domínio e infraestrutura em contas da sua empresa.</li>
+            <li><strong>Valor fechado.</strong> Mudanças de escopo são orçadas à parte e só entram com sua aprovação.</li>
+            <li><strong>Visibilidade total.</strong> Ambiente de testes atualizado a cada entrega.</li>
+            <li><strong>Sem dependência.</strong> Documentação técnica entregue junto com o sistema.</li>
+          </ul>
+        </div>
+        <div>
+          <p class="eyebrow">Tecnologia</p>
+          <h2>Stack moderna e consolidada</h2>
+          <p class="muted">Escolhemos tecnologias com comunidade grande e mão de obra disponível — para que o sistema não fique refém de nós.</p>
+          <ul class="tags">
+            <li>TypeScript</li><li>React</li><li>Next.js</li><li>Node.js</li>
+            <li>Python</li><li>React Native</li><li>PostgreSQL</li><li>Docker</li>
+            <li>AWS</li><li>Vercel</li><li>APIs REST</li><li>LLMs</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section section--alt" id="faq">
+      <div class="container container--narrow">
+        <header class="section__head">
+          <p class="eyebrow">FAQ</p>
+          <h2>Perguntas frequentes</h2>
+        </header>
+        <div class="faq">
+          <details>
+            <summary>Quanto custa um sistema sob medida?</summary>
+            <p>Depende do escopo. Após o diagnóstico enviamos uma proposta com valor fechado e dividido por etapas, para que o investimento acompanhe as entregas.</p>
+          </details>
+          <details>
+            <summary>Quanto tempo leva?</summary>
+            <p>Landing pages costumam levar dias; sistemas e apps, de semanas a poucos meses. Priorizamos lançar uma primeira versão útil rápido e evoluir a partir do uso real.</p>
+          </details>
+          <details>
+            <summary>Vocês dão manutenção depois da entrega?</summary>
+            <p>Sim. Todo projeto tem garantia para correções e oferecemos planos mensais de sustentação e evolução.</p>
+          </details>
+          <details>
+            <summary>Podem assumir um sistema que outra empresa fez?</summary>
+            <p>Sim. Fazemos uma avaliação técnica do código existente e apresentamos um plano: manter, refatorar ou reescrever partes críticas.</p>
+          </details>
+          <details>
+            <summary>Como funciona o pagamento?</summary>
+            <p>Por etapas vinculadas às entregas, definidas na proposta. Emitimos nota fiscal.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA FINAL -->
+    <section class="section cta">
+      <div class="container cta__box">
+        <h2>Tem um processo que deveria ser um software?</h2>
+        <p>Conte o problema em poucas linhas. Respondemos com os próximos passos em até 1 dia útil.</p>
+        <a href="#" class="btn btn--primary btn--lg" data-whatsapp="Olá! Tenho um processo que quero transformar em software.">Conversar no WhatsApp</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <a href="#topo" class="logo" aria-label="SatoTech — voltar ao topo">
+        <span class="logo__mark" aria-hidden="true">&lt;/&gt;</span>
+        <span>Sato<strong>Tech</strong></span>
+      </a>
+      <p class="muted">© <span id="ano"></span> SatoTech. Todos os direitos reservados.</p>
+    </div>
+  </footer>
+
+  <a href="#" class="wa-float" data-whatsapp="Olá! Vim pelo site da SatoTech." aria-label="Falar no WhatsApp">
+    <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path fill="currentColor" d="M16.04 3C9.4 3 4 8.36 4 14.97c0 2.11.56 4.17 1.62 5.99L4 29l8.25-1.6a12.1 12.1 0 0 0 3.79.6C22.68 28 28 22.64 28 16.03 28 9.42 22.68 3 16.04 3Zm0 22.9c-1.2 0-2.38-.2-3.5-.6l-.25-.09-4.9.95.97-4.73-.17-.27a9.84 9.84 0 0 1-1.52-5.2c0-5.46 4.45-9.9 9.4-9.9 5.42 0 9.85 4.84 9.85 10.04 0 5.43-4.43 9.8-9.88 9.8Zm5.43-7.33c-.3-.15-1.76-.86-2.03-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.15-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.47a8.97 8.97 0 0 1-1.66-2.05c-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.6-.92-2.2-.24-.57-.48-.5-.67-.5h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.01-1.04 2.47 0 1.45 1.06 2.86 1.21 3.06.15.2 2.09 3.18 5.06 4.46.7.3 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2-1.41.25-.7.25-1.29.18-1.41-.08-.13-.27-.2-.57-.35Z"/></svg>
+  </a>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
