@@ -184,7 +184,7 @@
   };
   form.addEventListener("submit", (e) => { e.preventDefault(); runDemo(); });
   opts.forEach((o, i) => o.addEventListener("click", () => { if (!demoRan) { demoRan = true; runDemo(); } else setStep(i); }));
-  new IntersectionObserver((es, ob) => es.forEach((e) => { if (e.isIntersecting) { setTimeout(() => { if (!demoRan) { demoRan = true; runDemo(); } }, 1400); ob.disconnect(); } }), { threshold: 0.45 }).observe($("#demo"));
+  new IntersectionObserver((es, ob) => es.forEach((e) => { if (e.isIntersecting) { setTimeout(() => { if (!demoRan) { demoRan = true; runDemo(); } }, 2600); ob.disconnect(); } }), { threshold: 0.45 }).observe($("#demo"));
 
   /* ---------- Globo pontilhado (canvas) ---------- */
   const JP = [[43.06, 141.35], [38.27, 140.87], [35.68, 139.69], [35.18, 136.9], [34.69, 135.5], [34.39, 132.45], [33.59, 130.4], [26.21, 127.68]];

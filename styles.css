@@ -781,3 +781,14 @@ html.js.ready:not(.risen) .footer { transition: transform 1.4s cubic-bezier(.2, 
 .globe-stage { height: clamp(560px, 74vw, 1060px); }
 .globe-legend { margin-top: 0; padding-bottom: 70px; }
 .globe-stage { margin-top: 0; }
+
+/* =========================================================
+   Seção 6 — Conecta+ interativo conferido com o vídeo (23–27 s)
+   Card de 1152 px, cúpula maior, palco mais alto; ícones soltos (sem trilho)
+   ========================================================= */
+.demo__card, .tenant { width: min(100%, 1152px); }
+.demo__card { padding-top: 70px; }
+.demo__stage { height: 360px; }
+.demo__dome { width: 420px; height: 420px; top: -10px; }
+.iconrow { background: none; box-shadow: none; gap: 14px; padding: 0; }
+.iconrow span { box-shadow: 0 0 0 1px rgba(0,0,0,.035), 0 10px 22px -12px rgba(15,17,21,.35); }
