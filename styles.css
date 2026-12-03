@@ -918,3 +918,42 @@ html { overflow-x: hidden; }
   .btn:active, .pill__cta:active, .opt:active, .acc__q:active, .demo__input button:active { transform: scale(.97); transition-duration: .12s; }
   .iconrow span:active { transform: translateY(-4px) scale(1.06); }
 }
+
+/* =========================================================
+   Liquid glass no menu superior (pílula e header ao rolar)
+   Vidro grafite tingido de verde #00A651: blur + saturate reais,
+   brilho de borda no topo, sombra suave. Opacidade calibrada para
+   o texto branco manter contraste ≥ 7:1 mesmo sobre as seções claras.
+   ========================================================= */
+:root {
+  --glass-bg: linear-gradient(180deg, rgba(255,255,255,.10) 0%, rgba(255,255,255,.025) 42%, rgba(255,255,255,0) 100%),
+              radial-gradient(120% 160% at 50% -30%, rgba(var(--green-rgb), .24) 0%, rgba(var(--green-rgb), 0) 64%),
+              rgba(13, 16, 19, .76);
+  --glass-edge: inset 0 1px 0 rgba(255,255,255,.22), inset 0 0 0 1px rgba(255,255,255,.10), inset 0 -1px 0 rgba(var(--green-rgb), .28);
+  --glass-shadow: 0 12px 32px -12px rgba(0,0,0,.55), 0 2px 8px rgba(0,0,0,.18);
+  --glass-blur: blur(20px) saturate(180%);
+}
+.pill { height: 50px; padding: 5px; gap: 4px; border-radius: 999px; background: var(--glass-bg);
+  -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-edge), var(--glass-shadow); isolation: isolate; }
+.pill::before { /* reflexo especular na borda superior */
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: -1;
+  background: linear-gradient(90deg, transparent 8%, rgba(255,255,255,.35) 35%, rgba(168,235,198,.35) 60%, transparent 92%) top / 100% 1px no-repeat; opacity: .8; }
+.pill__logo { border-radius: 50%; box-shadow: 0 0 0 1px rgba(255,255,255,.12) inset, 0 4px 14px -4px rgba(var(--green-rgb), .8); }
+.pill__links a { border-radius: 999px; color: #f5f7f9; text-shadow: 0 1px 2px rgba(0,0,0,.35); }
+.pill__cta { border-radius: 999px; background: var(--white); box-shadow: 0 1px 0 rgba(255,255,255,.6) inset, 0 4px 12px -6px rgba(0,0,0,.5); }
+.pill__menu { border-radius: 50%; color: #f5f7f9; }
+.drawer { background: var(--glass-bg); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-edge), var(--glass-shadow); border-radius: 22px; }
+.drawer a:not(.btn) { color: #f5f7f9; }
+/* Header do hero: vira vidro assim que a página rola (o conteúdo passa por baixo dele) */
+.header { transition: transform .22s var(--ease) .12s, opacity .2s .12s, background-color .35s, box-shadow .35s; }
+.header::before { content: ""; position: absolute; inset: 8px 12px; z-index: -1; border-radius: 999px; pointer-events: none;
+  background: var(--glass-bg); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-edge), var(--glass-shadow); opacity: 0; transition: opacity .35s var(--ease); }
+.masthead.is-scrolled .header::before { opacity: 1; }
+/* Fallback: sem backdrop-filter, vidro vira superfície grafite sólida (legível sobre qualquer fundo) */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .pill, .drawer, .header::before {
+    background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,0) 50%), radial-gradient(120% 160% at 50% -30%, rgba(var(--green-rgb), .16), transparent 62%), #121519; }
+}

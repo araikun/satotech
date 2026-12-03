@@ -81,6 +81,7 @@
     const past = window.scrollY > hero.offsetHeight - masthead.offsetHeight;
     pill.classList.toggle("is-on", past);
     masthead.classList.toggle("is-gone", past);
+    masthead.classList.toggle("is-scrolled", window.scrollY > 8);
     if (!past) setDrawer(false);
     updateGlobeRise();
   };
