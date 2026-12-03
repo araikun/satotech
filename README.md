@@ -31,12 +31,24 @@ Os planos são **sob proposta**: o valor é definido antes de começar, com esco
 | 3 | Destaque claro | "Do site ao atendimento organizado", abas O que é? / Como funciona? | Card com feixe e "chuva" de luz, marquee de 3 linhas |
 | 4 | Benefícios (escuro) | Onde o trabalho se perde e como a SatoTech resolve (7 cards) | Mini-globo, chip, órbita, blocos, hub, linhas, código |
 | 5 | Globo | Atendimento online em todo o Japão | Globo pontilhado girando, que sobe e cresce com a rolagem; cidades do Japão pulsando |
-| 6 | Conecta+ interativo | Demonstração: visitante → solicitação → painel → atendimento | Quadro Novo / Em andamento / Concluído; o campo de texto vira um ticket |
+| 6 | Conecta+ interativo | Demonstração: visitante → solicitação → painel → atendimento | Quadro Novo / Em andamento / Concluído em loop enquanto visível; o campo de texto vira um ticket |
 | 7 | Casos de uso | Prestadores de serviço, lojas, salões/clínicas, restaurantes, escolas, escritórios (ilustrativos) | Ilustrações animadas por card |
 | 8 | Planos | 3 planos sob proposta, chave Implantação / Mensal | Indicador deslizante, card central em destaque |
 | 9 | FAQ | Custo, prazo, propriedade do site, mensalidade, suporte em português, recibo | Acordeão fluido, um item aberto por vez |
 | 10 | CTA final | "Qual parte do seu negócio poderia funcionar melhor?" | Brilho em faixa de horizonte |
 | 11 | Soluções + rodapé | 6 cards (serviços, Conecta+, Minoru Sato, suporte), contatos, idiomas, política de privacidade | Revelação em sequência, logo "digitado" |
+
+## Celular: retrato e paisagem
+
+- **Não há trava de orientação.** `screen.orientation.lock()` só funciona em tela cheia ou PWA instalado e
+  não existe no Safari do iPhone, então não é confiável na web. Em vez disso, o celular deitado
+  (`orientation: landscape` + altura ≤ 500 px + toque) recebe **o mesmo layout do retrato**: coluna única
+  de até 520 px, mesma ordem, mesmas fontes, sem rolagem horizontal. Ao girar, a página volta para o mesmo
+  ponto da seção em que estava.
+- Animações que dependiam de hover têm equivalente no toque: o card no centro da tela ganha o destaque do
+  hover, e botões respondem ao toque. O marquee não congela mais depois de um toque.
+- O menu superior (pílula e header ao rolar) é de vidro ("liquid glass": `backdrop-filter` blur + saturate,
+  tingido de grafite/verde). Onde o navegador não suporta, vira grafite sólido.
 
 ## Identidade visual
 
@@ -79,7 +91,8 @@ satotech/
 │   ├── favicon.ico, favicon_16/32/180.png
 │   └── og-share.png                         # imagem de compartilhamento
 ├── .nojekyll       # o GitHub Pages serve os arquivos como estão
-└── README.md
+├── README.md
+└── docs/screenshots/  # antes/depois no celular (retrato 390×844, paisagem 844×390) e desktop
 ```
 
 ## Como rodar localmente
@@ -139,7 +152,8 @@ Pontos em que o site, de propósito ou por limitação do stack, não é idênti
 5. **Título do hero em 2 linhas:** o texto SatoTech é mais longo que o da referência (1 linha). Corpo e
    espaçamentos foram reduzidos para o chip Conecta+ cair na mesma altura do vídeo (588 px a 1440 px de largura).
 6. **Demo Conecta+:** no lugar do "playground" de IA, há uma demonstração do fluxo site → painel, com o mesmo
-   card, cúpula e opções 2×2. Ela roda sozinha 2,6 s depois de aparecer e também responde ao campo de texto.
+   card, cúpula e opções 2×2. Ela roda sozinha 2,6 s depois de aparecer, repete em loop enquanto está na tela
+   (pausa fora dela) e também responde ao campo de texto.
 7. **Planos sem preço:** a referência mostra valores. Aqui os três planos são "Sob proposta", porque a SatoTech
    define o valor na proposta. Nenhum preço foi inventado.
 8. **Casos de uso ilustrativos:** os 6 tipos de negócio são exemplos de aplicação, marcados como ilustrativos no site.
