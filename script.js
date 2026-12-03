@@ -67,12 +67,13 @@
   }
 
   /* ---------- Pílula flutuante depois do hero ---------- */
-  const pill = $("#pill"), hero = $(".hero"), drawer = $("#drawer"), menuBtn = $(".pill__menu");
+  const pill = $("#pill"), hero = $(".hero"), masthead = $("#masthead"), drawer = $("#drawer"), menuBtn = $(".pill__menu");
   let ticking = false;
   const onScroll = () => {
     ticking = false;
-    const past = window.scrollY > hero.offsetHeight - 120;
+    const past = window.scrollY > hero.offsetHeight - masthead.offsetHeight;
     pill.classList.toggle("is-on", past);
+    masthead.classList.toggle("is-gone", past);
     if (!past) setDrawer(false);
     updateGlobeRise();
   };
