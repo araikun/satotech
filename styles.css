@@ -802,3 +802,9 @@ html.js.ready:not(.risen) .footer { transition: transform 1.4s cubic-bezier(.2, 
 .use h3 { font-size: 21px; font-weight: 600; margin: 24px 0 14px; }
 .use h3, .use ul { margin-left: 24px; margin-right: 16px; }
 .use ul { padding-left: 14px; }
+
+/* =========================================================
+   Seção 8 — planos conferidos com o vídeo (32–33 s)
+   Cards com 474 px de altura (lista em cima, botão no rodapé)
+   ========================================================= */
+@media (min-width: 861px) { .plan { min-height: 474px; } .plan__list { align-content: start; } }
