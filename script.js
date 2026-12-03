@@ -35,10 +35,12 @@
   const io = new IntersectionObserver((entries) => {
     entries.forEach((e) => {
       if (!e.isIntersecting) return;
+      // elementos mais altos que a tela (celular deitado) revelam quando ocupam 1/4 da tela
+      if (e.intersectionRatio < 0.18 && e.intersectionRect.height < innerHeight * 0.25) return;
       e.target.classList.add("in");
       io.unobserve(e.target);
     });
-  }, { threshold: 0.18, rootMargin: "0px 0px -6% 0px" });
+  }, { threshold: [0, 0.02, 0.05, 0.1, 0.18], rootMargin: "0px 0px -6% 0px" });
   const startReveals = () => $$("[data-reveal],[data-split],[data-lines]").forEach((el) => {
     if (el.closest(".hero")) return; // o hero tem sequência própria
     io.observe(el);
@@ -79,6 +81,7 @@
     const past = window.scrollY > hero.offsetHeight - masthead.offsetHeight;
     pill.classList.toggle("is-on", past);
     masthead.classList.toggle("is-gone", past);
+    masthead.classList.toggle("is-scrolled", window.scrollY > 8);
     if (!past) setDrawer(false);
     updateGlobeRise();
   };
@@ -182,9 +185,34 @@
     ];
     seq.forEach(([t, fn]) => demoTimers.push(setTimeout(fn, reduce ? 0 : t)));
   };
-  form.addEventListener("submit", (e) => { e.preventDefault(); runDemo(); });
-  opts.forEach((o, i) => o.addEventListener("click", () => { if (!demoRan) { demoRan = true; runDemo(); } else setStep(i); }));
-  new IntersectionObserver((es, ob) => es.forEach((e) => { if (e.isIntersecting) { setTimeout(() => { if (!demoRan) { demoRan = true; runDemo(); } }, 2600); ob.disconnect(); } }), { threshold: 0.45 }).observe($("#demo"));
+  /* Ciclo: roda sozinho 2,6 s depois de aparecer, segura o "Concluído" e recomeça
+     enquanto estiver na tela; pausa fora da tela e retoma ao voltar */
+  const DEMO_END = 4600, DEMO_HOLD = 3400;
+  let demoVisible = false, cycleTimer = 0;
+  const stopCycle = () => { clearTimeout(cycleTimer); demoTimers.forEach(clearTimeout); demoTimers = []; };
+  const cycle = (first) => {
+    stopCycle();
+    const go = () => {
+      runDemo();
+      cycleTimer = setTimeout(() => {
+        if (!demoVisible || reduce) return;
+        demoSec.classList.add("is-resetting"); // tickets novos saem suavemente antes de recomeçar
+        cycleTimer = setTimeout(() => { demoSec.classList.toggle("is-resetting", false); go(); }, 450);
+      }, DEMO_END + DEMO_HOLD);
+    };
+    cycleTimer = setTimeout(go, first ? 2600 : 500);
+  };
+  form.addEventListener("submit", (e) => {
+    e.preventDefault(); demoRan = true; stopCycle(); demoSec.classList.toggle("is-resetting", false); runDemo();
+    cycleTimer = setTimeout(() => demoVisible && cycle(false), DEMO_END + DEMO_HOLD);
+  });
+  opts.forEach((o, i) => o.addEventListener("click", () => { if (!demoRan) { demoRan = true; cycle(false); } else setStep(i); }));
+  new IntersectionObserver((es) => es.forEach((e) => {
+    const on = e.isIntersecting && (e.intersectionRatio >= 0.45 || e.intersectionRect.height >= innerHeight * 0.55);
+    if (on === demoVisible) return;
+    demoVisible = on;
+    if (on) { cycle(!demoRan); demoRan = true; } else stopCycle();
+  }), { threshold: [0, 0.1, 0.2, 0.3, 0.45, 0.6, 0.8] }).observe($("#demo"));
 
   /* ---------- Globo pontilhado (canvas) ---------- */
   const JP = [[43.06, 141.35], [38.27, 140.87], [35.68, 139.69], [35.18, 136.9], [34.69, 135.5], [34.39, 132.45], [33.59, 130.4], [26.21, 127.68]];
@@ -202,10 +230,15 @@
       this.jp = JP.map(([la, lo]) => { const a = (la * Math.PI) / 180, b = (lo * Math.PI) / 180; return [Math.cos(a) * Math.cos(b), Math.sin(a), Math.cos(a) * Math.sin(b)]; });
       this.stars = Array.from({ length: opt.stars }, () => [Math.random(), Math.random(), Math.random() * 1.2 + .3, Math.random() * 6.28]);
       this.resize(); addEventListener("resize", () => this.resize());
-      new IntersectionObserver((es) => es.forEach((e) => { this.visible = e.isIntersecting; if (this.visible) this.loop(performance.now()); }), { rootMargin: "100px" }).observe(canvas);
+      new IntersectionObserver((es) => es.forEach((e) => {
+        this.visible = e.isIntersecting;
+        if (this.visible && !this.raf) { this.last = 0; this.raf = requestAnimationFrame((n) => this.loop(n)); } // um só loop, sem acelerar
+      }), { rootMargin: "100px" }).observe(canvas);
     }
     resize() {
-      const r = this.c.getBoundingClientRect(), dpr = Math.min(devicePixelRatio || 1, 2);
+      // tamanho de layout (sem o scale da subida): bitmap nítido em qualquer orientação
+      const r = { width: this.c.offsetWidth, height: this.c.offsetHeight }, dpr = Math.min(devicePixelRatio || 1, 2);
+      if (!r.width || (r.width === this.w && r.height === this.h && this.base)) return;
       this.w = r.width; this.h = r.height; this.dpr = dpr;
       this.c.width = Math.round(r.width * dpr); this.c.height = Math.round(r.height * dpr);
       this.R = Math.min(this.w, this.h) * this.o.radius;
@@ -233,11 +266,12 @@
       this.base = b;
     }
     loop(t) {
+      this.raf = 0;
       if (!this.visible) return;
       const dt = Math.min(50, t - (this.last || t)); this.last = t;
       if (!reduce) this.rot += dt * this.o.speed;
       this.draw(t);
-      requestAnimationFrame((n) => this.loop(n));
+      this.raf = requestAnimationFrame((n) => this.loop(n));
     }
     draw(t) {
       const { ctx, cx, cy, R, dpr } = this;
@@ -305,6 +339,33 @@
   /* Inicialização dos indicadores e estado */
   const initInd = () => { moveInd(tabs, $(".is-active", tabs)); moveInd(sw, $(".is-active", sw)); };
   (document.fonts ? document.fonts.ready : Promise.resolve()).then(initInd);
-  addEventListener("resize", initInd);
+  /* Rotação: guarda a seção que está no topo da tela e a fração já rolada dela;
+     quando a largura muda (girar o celular), volta exatamente para o mesmo ponto */
+  const secs = $$("main > section, .footer");
+  let anchor = null, lastW = innerWidth;
+  const saveAnchor = () => {
+    const y = scrollY + 1;
+    const s = secs.find((el) => el.offsetTop + el.offsetHeight > y);
+    if (s) anchor = [s, (y - s.offsetTop) / s.offsetHeight];
+  };
+  addEventListener("scroll", () => { if (innerWidth === lastW) saveAnchor(); }, { passive: true });
+  saveAnchor();
+  const onRotate = () => {
+    initInd();
+    if (innerWidth !== lastW) {
+      lastW = innerWidth;
+      globes.forEach((g) => g.resize());
+      if (anchor && scrollY > 0) { const [s, f] = anchor; scrollTo({ top: Math.round(s.offsetTop + f * s.offsetHeight) - 1, behavior: "instant" }); }
+    }
+    onScroll();
+  };
+  addEventListener("resize", onRotate);
+  addEventListener("orientationchange", () => setTimeout(onRotate, 250));
+
+  /* Toque: o card no centro da tela ganha o mesmo destaque do hover do desktop */
+  if (matchMedia("(hover: none)").matches) {
+    const fio = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle("is-focus", e.isIntersecting)), { rootMargin: "-38% 0px -38% 0px" });
+    $$(".bcard, .step, .tenant__card, .plan, .ocard, .use").forEach((el) => fio.observe(el));
+  }
   onScroll();
 })();
