@@ -792,3 +792,13 @@ html.js.ready:not(.risen) .footer { transition: transform 1.4s cubic-bezier(.2, 
 .demo__dome { width: 420px; height: 420px; top: -10px; }
 .iconrow { background: none; box-shadow: none; gap: 14px; padding: 0; }
 .iconrow span { box-shadow: 0 0 0 1px rgba(0,0,0,.035), 0 10px 22px -12px rgba(15,17,21,.35); }
+
+/* =========================================================
+   Seção 7 — casos de uso conferidos com o vídeo (27,5–31 s)
+   Ilustração mais alta (200 px), texto recuado 24 px como na referência
+   ========================================================= */
+.uses__grid { gap: 56px 30px; }
+.use__vis { height: 200px; background: linear-gradient(180deg, #f6f8fa, rgba(255,255,255,0)); box-shadow: none; }
+.use h3 { font-size: 21px; font-weight: 600; margin: 24px 0 14px; }
+.use h3, .use ul { margin-left: 24px; margin-right: 16px; }
+.use ul { padding-left: 14px; }
