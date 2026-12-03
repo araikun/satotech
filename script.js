@@ -88,11 +88,14 @@
   window.addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
   const setDrawer = (open) => {
     drawer.classList.toggle("is-open", open);
+    pill.classList.toggle("is-menu", open);
     menuBtn.setAttribute("aria-expanded", String(open));
+    menuBtn.setAttribute("aria-label", open ? "Fechar menu" : "Abrir menu");
   };
   menuBtn.addEventListener("click", () => setDrawer(!drawer.classList.contains("is-open")));
-  $$("a", drawer).forEach((a) => a.addEventListener("click", () => setDrawer(false)));
+  $$("a", drawer).forEach((a, i) => { a.style.setProperty("--i", i); a.addEventListener("click", () => setDrawer(false)); });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") setDrawer(false); });
+  document.addEventListener("pointerdown", (e) => { if (drawer.classList.contains("is-open") && !drawer.contains(e.target) && !pill.contains(e.target)) setDrawer(false); });
 
   /* ---------- Indicador deslizante (abas e seletor) ---------- */
   const moveInd = (group, btn) => {
@@ -163,56 +166,115 @@
     });
   });
 
-  /* ---------- Demo Conecta+ ---------- */
-  const demoSec = $(".demo"), form = $("#demoForm"), opts = $$(".opt"), slots = $$(".board__slot");
-  let demoTimers = [], demoRan = false;
+  /* ---------- Demo Conecta+ ----------
+     Coreografia com células fixas: cada coluna tem uma célula de cima (o ticket
+     da vez) e, em Em andamento/Concluído, a célula do "cliente anterior". Um ticket
+     só entra depois que o anterior saiu (sem texto empilhado) e a altura nunca muda. */
+  const demoSec = $(".demo"), form = $("#demoForm"), opts = $$(".opt"), cap = $("#demoCap");
+  const tops = $$(".board .cell--top"), icons = $$(".iconrow .ic");
+  const OUT = 320;
+  let demoTimers = [], demoRan = false, demoVisible = false, cycleTimer = 0, idleTimer = 0;
+  const esc = (x) => x.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const STATUS = ["Novo", "Em andamento", "Concluído"];
   const setStep = (i) => opts.forEach((o, j) => o.classList.toggle("is-active", j === i));
-  const runDemo = () => {
-    demoTimers.forEach(clearTimeout); demoTimers = [];
-    const msg = ($("#demoMsg").value || "Nova solicitação pelo site").trim().slice(0, 80);
-    slots.forEach((s) => (s.innerHTML = ""));
-    slots[1].innerHTML = `<div class="ticket ghost s1"><b>Cliente anterior</b>Retorno de orçamento<small>Em andamento</small></div>`;
-    slots[2].innerHTML = `<div class="ticket ghost s2"><b>Cliente anterior</b>Agendamento confirmado<small>Concluído</small></div>`;
-    demoSec.classList.add("is-running");
-    const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-    const ticket = (cls, label) => `<div class="ticket ${cls}"><b>Nova solicitação · site</b>${esc(msg)}<small>${label}</small></div>`;
-    const seq = [
-      [0, () => setStep(0)],
-      [700, () => setStep(1)],
-      [1400, () => { setStep(2); slots[0].insertAdjacentHTML("afterbegin", ticket("", "Novo")); }],
-      [3000, () => { slots[0].firstElementChild?.remove(); slots[1].insertAdjacentHTML("afterbegin", ticket("s1", "Em andamento")); }],
-      [4600, () => { setStep(3); slots[1].firstElementChild?.remove(); slots[2].insertAdjacentHTML("afterbegin", ticket("s2", "Concluído")); }],
-    ];
-    seq.forEach(([t, fn]) => demoTimers.push(setTimeout(fn, reduce ? 0 : t)));
+  const setIcon = (k) => icons.forEach((b) => { const on = b.dataset.k === k; b.classList.toggle("is-active", on); b.setAttribute("aria-pressed", String(on)); });
+  const setCap = (t) => { if (!cap || cap.textContent === t) return; cap.classList.add("is-swap"); setTimeout(() => { cap.textContent = t; cap.classList.remove("is-swap"); }, 180); };
+  const waiting = () => '<div class="ticket skel"><b>Aguardando solicitação</b><span class="dots"><i></i><i></i><i></i></span></div>';
+  // estado vazio intencional: Novo mostra "aguardando" animado; as outras, um encaixe tracejado
+  const clearCell = (col, now) => {
+    const c = tops[col], t = c.querySelector(".ticket:not(.skel)");
+    const fill = () => { c.innerHTML = col === 0 ? waiting() : ""; c.classList.toggle("is-empty", col !== 0); };
+    if (!t || now) return fill();
+    t.classList.add("is-out");
+    demoTimers.push(setTimeout(fill, OUT));
   };
-  /* Ciclo: roda sozinho 2,6 s depois de aparecer, segura o "Concluído" e recomeça
-     enquanto estiver na tela; pausa fora da tela e retoma ao voltar */
-  const DEMO_END = 4600, DEMO_HOLD = 3400;
-  let demoVisible = false, cycleTimer = 0;
-  const stopCycle = () => { clearTimeout(cycleTimer); demoTimers.forEach(clearTimeout); demoTimers = []; };
-  const cycle = (first) => {
-    stopCycle();
-    const go = () => {
+  const putTicket = (col, title, msg) => {
+    const c = tops[col];
+    c.classList.remove("is-empty");
+    c.innerHTML = `<div class="ticket is-new s${col}"><b>${esc(title)}</b><span>${esc(msg)}</span><small>${STATUS[col]}</small></div>`;
+  };
+  const later = (t, fn) => demoTimers.push(setTimeout(fn, reduce ? 0 : t));
+  const stopAll = () => { clearTimeout(cycleTimer); demoTimers.forEach(clearTimeout); demoTimers = []; };
+  const resetBoard = () => { [0, 1, 2].forEach((c) => clearCell(c, true)); };
+  const msgNow = () => ($("#demoMsg").value || "Nova solicitação pelo site").trim().slice(0, 80);
+
+  // ciclo automático: visitante → solicitação → painel → em andamento → concluído
+  const runDemo = () => {
+    stopAll();
+    demoSec.classList.add("is-running");
+    const msg = msgNow(), T = "Nova solicitação · site";
+    resetBoard();
+    later(0, () => { setStep(0); setIcon("visit"); setCap("Visitante encontra sua empresa no site"); });
+    later(800, () => { setStep(1); setIcon("form"); setCap("Ele pede, agenda ou pergunta pelo site"); });
+    later(1600, () => { setStep(2); setIcon("hub"); setCap("O Conecta+ recebe e organiza no painel"); putTicket(0, T, msg); });
+    later(3300, () => clearCell(0));
+    later(3300 + OUT + 40, () => { setIcon("team"); setCap("Sua equipe assume o atendimento"); putTicket(1, T, msg); });
+    later(5100, () => clearCell(1));
+    later(5100 + OUT + 40, () => { setStep(3); setIcon("bell"); setCap("Concluído — e o cliente é avisado"); putTicket(2, T, msg); });
+  };
+  const DEMO_LEN = 5500, HOLD = 3200;
+  const cycle = (delay) => {
+    stopAll();
+    cycleTimer = setTimeout(function go() {
       runDemo();
       cycleTimer = setTimeout(() => {
         if (!demoVisible || reduce) return;
-        demoSec.classList.add("is-resetting"); // tickets novos saem suavemente antes de recomeçar
-        cycleTimer = setTimeout(() => { demoSec.classList.toggle("is-resetting", false); go(); }, 450);
-      }, DEMO_END + DEMO_HOLD);
-    };
-    cycleTimer = setTimeout(go, first ? 2600 : 500);
+        clearCell(2);
+        cycleTimer = setTimeout(go, OUT + 120);
+      }, DEMO_LEN + HOLD);
+    }, delay);
   };
-  form.addEventListener("submit", (e) => {
-    e.preventDefault(); demoRan = true; stopCycle(); demoSec.classList.toggle("is-resetting", false); runDemo();
-    cycleTimer = setTimeout(() => demoVisible && cycle(false), DEMO_END + DEMO_HOLD);
-  });
-  opts.forEach((o, i) => o.addEventListener("click", () => { if (!demoRan) { demoRan = true; cycle(false); } else setStep(i); }));
+  // toque num ícone: mostra essa etapa no painel (com transição) e pausa o ciclo
+  const SCENES = {
+    visit: [0, 0, "Visita no site", "Cliente abriu sua página de serviços", "Visitante encontra sua empresa no site"],
+    wa: [1, 0, "Mensagem no WhatsApp", "Quero um orçamento para sexta", "Mensagem do WhatsApp entra no painel"],
+    cal: [1, 1, "Agendamento", "Visita técnica sexta, 10h", "Agendamento confirmado e acompanhado"],
+    form: [1, 0, "Formulário do site", "Pedido de orçamento com fotos", "Formulário do site vira solicitação"],
+    hub: [2, 1, "Conecta+ organizou", "Classificada e atribuída à equipe", "O Conecta+ organiza tudo num painel"],
+    team: [2, 1, "Histórico do cliente", "3 atendimentos anteriores", "Histórico do cliente sempre à mão"],
+    bell: [3, 2, "Aviso enviado", "Cliente avisado da conclusão", "Aviso automático ao cliente"],
+    done: [3, 2, "Atendimento concluído", "Registro salvo no painel", "Tudo registrado, nada se perde"],
+  };
+  const showScene = (k) => {
+    const sc = SCENES[k]; if (!sc) return;
+    const [step, col, title, msg, caption] = sc;
+    stopAll(); clearTimeout(idleTimer); demoRan = true;
+    demoSec.classList.add("is-running");
+    setIcon(k); setStep(step); setCap(caption);
+    const busy = tops.some((c) => c.querySelector(".ticket:not(.skel)"));
+    [0, 1, 2].forEach((c) => clearCell(c));
+    later(busy ? OUT + 40 : 0, () => putTicket(col, title, msg));
+    idleTimer = setTimeout(() => { if (demoVisible) cycle(400); }, 9000); // volta ao ciclo depois de 9 s sem toque
+  };
+  icons.forEach((b) => b.addEventListener("click", () => showScene(b.dataset.k)));
+  form.addEventListener("submit", (e) => { e.preventDefault(); demoRan = true; clearTimeout(idleTimer); cycle(0); });
+  opts.forEach((o, i) => o.addEventListener("click", () => showScene(["visit", "form", "hub", "done"][i])));
+  resetBoard();
   new IntersectionObserver((es) => es.forEach((e) => {
     const on = e.isIntersecting && (e.intersectionRatio >= 0.45 || e.intersectionRect.height >= innerHeight * 0.55);
     if (on === demoVisible) return;
     demoVisible = on;
-    if (on) { cycle(!demoRan); demoRan = true; } else stopCycle();
+    if (on) { cycle(demoRan ? 500 : 2600); demoRan = true; } else { stopAll(); clearTimeout(idleTimer); }
   }), { threshold: [0, 0.1, 0.2, 0.3, 0.45, 0.6, 0.8] }).observe($("#demo"));
+
+  /* ---------- Código "digitado" no card Direto com quem desenvolve ---------- */
+  $$("[data-type]").forEach((pre) => {
+    const lines = $$(".cl", pre);
+    let t = 0, on = false, lt = [];
+    const run = () => {
+      clearTimeout(t); lt.forEach(clearTimeout); lt = [];
+      pre.classList.remove("is-typed");
+      lines.forEach((l) => l.classList.remove("is-on", "is-cur"));
+      lines.forEach((l, i) => lt.push(setTimeout(() => { if (!on) return; lines.forEach((x) => x.classList.remove("is-cur")); l.classList.add("is-on", "is-cur"); }, 300 + i * 650)));
+      t = setTimeout(() => { pre.classList.add("is-typed"); t = setTimeout(() => on && run(), 4200); }, 300 + lines.length * 650);
+    };
+    if (reduce) { lines.forEach((l) => l.classList.add("is-on")); return; }
+    new IntersectionObserver((es) => es.forEach((e) => { on = e.isIntersecting; if (on) run(); else clearTimeout(t); }), { threshold: 0.3 }).observe(pre);
+  });
+
+  /* ---------- Desempenho: animações em loop pausam fora da tela ---------- */
+  const offIO = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle("is-off", !e.isIntersecting)), { rootMargin: "150px 0px" });
+  $$("main > section, .footer").forEach((el) => offIO.observe(el));
 
   /* ---------- Globo pontilhado (canvas) ---------- */
   const JP = [[43.06, 141.35], [38.27, 140.87], [35.68, 139.69], [35.18, 136.9], [34.69, 135.5], [34.39, 132.45], [33.59, 130.4], [26.21, 127.68]];
