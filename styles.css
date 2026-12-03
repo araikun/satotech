@@ -737,3 +737,21 @@ html.js.ready:not(.risen) .footer { transition: transform 1.4s cubic-bezier(.2, 
   .hero__cta { margin-top: 24px; }
   .circuit { margin-top: clamp(-135px, -8.7vw, -40px); }
 }
+
+/* =========================================================
+   Seção 3 — destaque claro conferido com o vídeo (8–11 s)
+   Container mais largo (1324 px), cards com 542 px de altura,
+   feixe diagonal no card escuro, legenda revelada palavra a palavra
+   ========================================================= */
+.what .wrap { width: min(100% - 48px, 1324px); }
+.what__grid { grid-template-columns: 437fr 868fr; gap: 26px; width: 100%; }
+.glowcard { min-height: 542px;
+  background:
+    radial-gradient(62% 85% at 18% -6%, rgba(var(--green-rgb), .92) 0%, rgba(var(--green-rgb), .38) 38%, transparent 68%),
+    linear-gradient(158deg, #0d1c15 0%, #090b0f 62%, #07080b 100%); }
+.glowcard__title { font-size: 21px; }
+.what__card { padding: 56px 0 34px 46px; }
+.what__lead { font-weight: 600; max-width: 620px; font-size: clamp(19px, 1.6vw, 23px); line-height: 1.32; }
+.what__muted { font-size: 14px; max-width: 470px; }
+.marquee { mask-image: linear-gradient(90deg, transparent 0%, transparent 18%, #000 45%); -webkit-mask-image: linear-gradient(90deg, transparent 0%, transparent 18%, #000 45%); }
+@media (max-width: 860px) { .glowcard { min-height: 360px; } }
